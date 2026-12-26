@@ -1,5 +1,7 @@
 # Chat Renamer for Antigravity
 
+**Language:** **English** · [Русский](README.ru.md)
+
 An Antigravity plugin that brings an OpenChamber-style **Rename with AI** action to Google Antigravity — as a compact side-panel button (**Rename Chat**) and a `/rename-ai` slash command — with **no extra LLM API key** required.
 
 ## Features

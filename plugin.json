@@ -1,0 +1,18 @@
+{
+  "name": "chat-renamer",
+  "displayName": "Chat Renamer",
+  "description": "Rename the current Antigravity conversation with AI via the Rename Chat side panel button or /rename-ai command — no extra API key required.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Kirill Vnukov",
+    "url": "https://github.com/Vnuchoke"
+  },
+  "homepage": "https://github.com/Vnuchoke/antigravity-chat-renamer",
+  "repository": "https://github.com/Vnuchoke/antigravity-chat-renamer",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/rename-ai",
+    "/rename-ai in English",
+    "Open the Rename Chat side panel"
+  ]
+}

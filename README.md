@@ -18,18 +18,60 @@ An Antigravity plugin that brings an OpenChamber-style **Rename with AI** action
 
 ## Installation
 
-Clone directly into your global Antigravity plugins directory (`chat-renamer`):
+### Recommended: Antigravity CLI
 
-### macOS / Linux
+Install directly from GitHub in one command (works across macOS, Linux, and Windows):
 
 ```bash
+agy plugin install https://github.com/Vnuchoke/antigravity-chat-renamer
+```
+
+Or inside an interactive `agy` session:
+
+```text
+/plugin install https://github.com/Vnuchoke/antigravity-chat-renamer
+```
+
+Manage the plugin with `agy plugin list`, `agy plugin enable chat-renamer`, `agy plugin disable chat-renamer`, or `agy plugin uninstall chat-renamer`.
+
+### Alternative methods
+
+#### Manual `git clone`
+
+```bash
+# macOS / Linux
 git clone https://github.com/Vnuchoke/antigravity-chat-renamer.git ~/.gemini/config/plugins/chat-renamer
 ```
 
-### Windows (PowerShell)
-
 ```powershell
+# Windows (PowerShell)
 git clone https://github.com/Vnuchoke/antigravity-chat-renamer.git "$env:USERPROFILE\.gemini\config\plugins\chat-renamer"
+```
+
+#### Download ZIP (no `git` or `npm` required)
+
+Because prebuilt `dist/` bundles are committed, you can download the repository archive (**Code → Download ZIP**) from GitHub and extract it into:
+
+- **macOS / Linux:** `~/.gemini/config/plugins/chat-renamer`
+- **Windows:** `%USERPROFILE%\.gemini\config\plugins\chat-renamer`
+
+#### Workspace-level (single project)
+
+Place the folder (or add it as a git submodule) at `.agents/plugins/chat-renamer/` in the root of your repository so it activates only for that workspace.
+
+#### Custom directory via `plugins.json`
+
+Clone the repo anywhere on disk (for example `~/dev/antigravity-chat-renamer`) and reference it in `~/.gemini/config/plugins.json` (global) or `.agents/plugins.json` (workspace):
+
+```json
+{
+  "entries": [
+    {
+      "path": "~/dev",
+      "include_only": ["antigravity-chat-renamer"]
+    }
+  ]
+}
 ```
 
 Antigravity automatically discovers global plugins. If the **Rename Chat** item does not appear right away in the UI cache, reload or restart the Antigravity App.

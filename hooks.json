@@ -1,6 +1,6 @@
 {
   "auto-rename-ai": {
-    "Stop": [
+    "PreInvocation": [
       {
         "type": "command",
         "command": "node hooks/auto-rename.mjs",

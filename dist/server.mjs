@@ -14626,7 +14626,7 @@ var require_compile = __commonJS({
       const schOrFunc = root.refs[ref];
       if (schOrFunc)
         return schOrFunc;
-      let _sch = resolve2.call(this, root, ref);
+      let _sch = resolve3.call(this, root, ref);
       if (_sch === void 0) {
         const schema = (_a = root.localRefs) === null || _a === void 0 ? void 0 : _a[ref];
         const { schemaId } = this.opts;
@@ -14653,7 +14653,7 @@ var require_compile = __commonJS({
     function sameSchemaEnv(s1, s2) {
       return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
     }
-    function resolve2(root, ref) {
+    function resolve3(root, ref) {
       let sch;
       while (typeof (sch = this.refs[ref]) == "string")
         ref = sch;
@@ -15517,7 +15517,7 @@ var require_fast_uri = __commonJS({
       }
       return uri;
     }
-    function resolve2(baseURI, relativeURI, options) {
+    function resolve3(baseURI, relativeURI, options) {
       const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
       const {
         parsed: baseParsed,
@@ -15908,7 +15908,7 @@ var require_fast_uri = __commonJS({
     var fastUri = {
       SCHEMES,
       normalize,
-      resolve: resolve2,
+      resolve: resolve3,
       resolveComponent,
       equal,
       serialize,
@@ -18925,8 +18925,8 @@ var require_dist = __commonJS({
 });
 
 // src/server.ts
-import { existsSync as existsSync2, readFileSync as readFileSync2 } from "node:fs";
-import { dirname as dirname2, resolve } from "node:path";
+import { existsSync as existsSync3, readFileSync as readFileSync2, statSync as statSync2 } from "node:fs";
+import { dirname as dirname2, resolve as resolve2 } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // node_modules/zod/v3/external.js
@@ -26618,7 +26618,7 @@ var Protocol = class {
           return;
         }
         const pollInterval = task2.pollInterval ?? this._options?.defaultTaskPollInterval ?? 1e3;
-        await new Promise((resolve2) => setTimeout(resolve2, pollInterval));
+        await new Promise((resolve3) => setTimeout(resolve3, pollInterval));
         options?.signal?.throwIfAborted();
       }
     } catch (error40) {
@@ -26635,7 +26635,7 @@ var Protocol = class {
    */
   request(request, resultSchema, options) {
     const { relatedRequestId, resumptionToken, onresumptiontoken, task, relatedTask } = options ?? {};
-    return new Promise((resolve2, reject) => {
+    return new Promise((resolve3, reject) => {
       const earlyReject = (error40) => {
         reject(error40);
       };
@@ -26713,7 +26713,7 @@ var Protocol = class {
           if (!parseResult.success) {
             reject(parseResult.error);
           } else {
-            resolve2(parseResult.data);
+            resolve3(parseResult.data);
           }
         } catch (error40) {
           reject(error40);
@@ -26975,12 +26975,12 @@ var Protocol = class {
       }
     } catch {
     }
-    return new Promise((resolve2, reject) => {
+    return new Promise((resolve3, reject) => {
       if (signal.aborted) {
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
         return;
       }
-      const timeoutId = setTimeout(resolve2, interval);
+      const timeoutId = setTimeout(resolve3, interval);
       signal.addEventListener("abort", () => {
         clearTimeout(timeoutId);
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
@@ -27071,6 +27071,101 @@ function mergeCapabilities(base, additional) {
     }
   }
   return result;
+}
+
+// node_modules/@modelcontextprotocol/ext-apps/dist/src/server/index.js
+init_v4();
+var r = ((Z) => typeof __require < "u" ? __require : typeof Proxy < "u" ? new Proxy(Z, { get: ($, J) => (typeof __require < "u" ? __require : $)[J] }) : Z)(function(Z) {
+  if (typeof __require < "u") return __require.apply(this, arguments);
+  throw Error('Dynamic require of "' + Z + '" is not supported');
+});
+var v = external_exports2.union([external_exports2.literal("light"), external_exports2.literal("dark")]).describe("Color theme preference for the host environment.");
+var K = external_exports2.union([external_exports2.literal("inline"), external_exports2.literal("fullscreen"), external_exports2.literal("pip")]).describe("Display mode for UI presentation.");
+var QQ = external_exports2.union([external_exports2.literal("--color-background-primary"), external_exports2.literal("--color-background-secondary"), external_exports2.literal("--color-background-tertiary"), external_exports2.literal("--color-background-inverse"), external_exports2.literal("--color-background-ghost"), external_exports2.literal("--color-background-info"), external_exports2.literal("--color-background-danger"), external_exports2.literal("--color-background-success"), external_exports2.literal("--color-background-warning"), external_exports2.literal("--color-background-disabled"), external_exports2.literal("--color-text-primary"), external_exports2.literal("--color-text-secondary"), external_exports2.literal("--color-text-tertiary"), external_exports2.literal("--color-text-inverse"), external_exports2.literal("--color-text-ghost"), external_exports2.literal("--color-text-info"), external_exports2.literal("--color-text-danger"), external_exports2.literal("--color-text-success"), external_exports2.literal("--color-text-warning"), external_exports2.literal("--color-text-disabled"), external_exports2.literal("--color-border-primary"), external_exports2.literal("--color-border-secondary"), external_exports2.literal("--color-border-tertiary"), external_exports2.literal("--color-border-inverse"), external_exports2.literal("--color-border-ghost"), external_exports2.literal("--color-border-info"), external_exports2.literal("--color-border-danger"), external_exports2.literal("--color-border-success"), external_exports2.literal("--color-border-warning"), external_exports2.literal("--color-border-disabled"), external_exports2.literal("--color-ring-primary"), external_exports2.literal("--color-ring-secondary"), external_exports2.literal("--color-ring-inverse"), external_exports2.literal("--color-ring-info"), external_exports2.literal("--color-ring-danger"), external_exports2.literal("--color-ring-success"), external_exports2.literal("--color-ring-warning"), external_exports2.literal("--font-sans"), external_exports2.literal("--font-mono"), external_exports2.literal("--font-weight-normal"), external_exports2.literal("--font-weight-medium"), external_exports2.literal("--font-weight-semibold"), external_exports2.literal("--font-weight-bold"), external_exports2.literal("--font-text-xs-size"), external_exports2.literal("--font-text-sm-size"), external_exports2.literal("--font-text-md-size"), external_exports2.literal("--font-text-lg-size"), external_exports2.literal("--font-heading-xs-size"), external_exports2.literal("--font-heading-sm-size"), external_exports2.literal("--font-heading-md-size"), external_exports2.literal("--font-heading-lg-size"), external_exports2.literal("--font-heading-xl-size"), external_exports2.literal("--font-heading-2xl-size"), external_exports2.literal("--font-heading-3xl-size"), external_exports2.literal("--font-text-xs-line-height"), external_exports2.literal("--font-text-sm-line-height"), external_exports2.literal("--font-text-md-line-height"), external_exports2.literal("--font-text-lg-line-height"), external_exports2.literal("--font-heading-xs-line-height"), external_exports2.literal("--font-heading-sm-line-height"), external_exports2.literal("--font-heading-md-line-height"), external_exports2.literal("--font-heading-lg-line-height"), external_exports2.literal("--font-heading-xl-line-height"), external_exports2.literal("--font-heading-2xl-line-height"), external_exports2.literal("--font-heading-3xl-line-height"), external_exports2.literal("--border-radius-xs"), external_exports2.literal("--border-radius-sm"), external_exports2.literal("--border-radius-md"), external_exports2.literal("--border-radius-lg"), external_exports2.literal("--border-radius-xl"), external_exports2.literal("--border-radius-full"), external_exports2.literal("--border-width-regular"), external_exports2.literal("--shadow-hairline"), external_exports2.literal("--shadow-sm"), external_exports2.literal("--shadow-md"), external_exports2.literal("--shadow-lg")]).describe("CSS variable keys available to MCP apps for theming.");
+var ZQ = external_exports2.record(QQ.describe(`Style variables for theming MCP apps.
+
+Individual style keys are optional - hosts may provide any subset of these values.
+Values are strings containing CSS values (colors, sizes, font stacks, etc.).
+
+Note: This type uses \`Record<K, string | undefined>\` rather than \`Partial<Record<K, string>>\`
+for compatibility with Zod schema generation. Both are functionally equivalent for validation.`), external_exports2.union([external_exports2.string(), external_exports2.undefined()]).describe(`Style variables for theming MCP apps.
+
+Individual style keys are optional - hosts may provide any subset of these values.
+Values are strings containing CSS values (colors, sizes, font stacks, etc.).
+
+Note: This type uses \`Record<K, string | undefined>\` rather than \`Partial<Record<K, string>>\`
+for compatibility with Zod schema generation. Both are functionally equivalent for validation.`)).describe(`Style variables for theming MCP apps.
+
+Individual style keys are optional - hosts may provide any subset of these values.
+Values are strings containing CSS values (colors, sizes, font stacks, etc.).
+
+Note: This type uses \`Record<K, string | undefined>\` rather than \`Partial<Record<K, string>>\`
+for compatibility with Zod schema generation. Both are functionally equivalent for validation.`);
+var $Q = external_exports2.object({ method: external_exports2.literal("ui/open-link"), params: external_exports2.object({ url: external_exports2.string().describe("URL to open in the host's browser") }) });
+var I = external_exports2.object({ isError: external_exports2.boolean().optional().describe("True if the host failed to open the URL (e.g., due to security policy).") }).passthrough();
+var P = external_exports2.object({ isError: external_exports2.boolean().optional().describe("True if the download failed (e.g., user cancelled or host denied).") }).passthrough();
+var w = external_exports2.object({ isError: external_exports2.boolean().optional().describe("True if the host rejected or failed to deliver the message.") }).passthrough();
+var JQ = external_exports2.object({ method: external_exports2.literal("ui/notifications/sandbox-proxy-ready"), params: external_exports2.object({}) });
+var Y = external_exports2.object({ connectDomains: external_exports2.array(external_exports2.string()).optional().describe(`Origins for network requests (fetch/XHR/WebSocket).
+
+- Maps to CSP \`connect-src\` directive
+- Empty or omitted \u2192 no network connections (secure default)`), resourceDomains: external_exports2.array(external_exports2.string()).optional().describe("Origins for static resources (images, scripts, stylesheets, fonts, media).\n\n- Maps to CSP `img-src`, `script-src`, `style-src`, `font-src`, `media-src` directives\n- Wildcard subdomains supported: `https://*.example.com`\n- Empty or omitted \u2192 no network resources (secure default)"), frameDomains: external_exports2.array(external_exports2.string()).optional().describe("Origins for nested iframes.\n\n- Maps to CSP `frame-src` directive\n- Empty or omitted \u2192 no nested iframes allowed (`frame-src 'none'`)"), baseUriDomains: external_exports2.array(external_exports2.string()).optional().describe("Allowed base URIs for the document.\n\n- Maps to CSP `base-uri` directive\n- Empty or omitted \u2192 only same origin allowed (`base-uri 'self'`)") });
+var j = external_exports2.object({ camera: external_exports2.object({}).optional().describe("Request camera access.\n\nMaps to Permission Policy `camera` feature."), microphone: external_exports2.object({}).optional().describe("Request microphone access.\n\nMaps to Permission Policy `microphone` feature."), geolocation: external_exports2.object({}).optional().describe("Request geolocation access.\n\nMaps to Permission Policy `geolocation` feature."), clipboardWrite: external_exports2.object({}).optional().describe("Request clipboard write access.\n\nMaps to Permission Policy `clipboard-write` feature.") });
+var XQ = external_exports2.object({ method: external_exports2.literal("ui/notifications/size-changed"), params: external_exports2.object({ width: external_exports2.number().optional().describe("New width in pixels."), height: external_exports2.number().optional().describe("New height in pixels.") }) });
+var H = external_exports2.object({ method: external_exports2.literal("ui/notifications/tool-input"), params: external_exports2.object({ arguments: external_exports2.record(external_exports2.string(), external_exports2.unknown().describe("Complete tool call arguments as key-value pairs.")).optional().describe("Complete tool call arguments as key-value pairs.") }) });
+var _ = external_exports2.object({ method: external_exports2.literal("ui/notifications/tool-input-partial"), params: external_exports2.object({ arguments: external_exports2.record(external_exports2.string(), external_exports2.unknown().describe("Partial tool call arguments (incomplete, may change).")).optional().describe("Partial tool call arguments (incomplete, may change).") }) });
+var A = external_exports2.object({ method: external_exports2.literal("ui/notifications/tool-cancelled"), params: external_exports2.object({ reason: external_exports2.string().optional().describe('Optional reason for the cancellation (e.g., "user action", "timeout").') }) });
+var f = external_exports2.object({ fonts: external_exports2.string().optional() });
+var u = external_exports2.object({ variables: ZQ.optional().describe("CSS variables for theming the app."), css: f.optional().describe("CSS blocks that apps can inject.") });
+var E = external_exports2.object({ method: external_exports2.literal("ui/resource-teardown"), params: external_exports2.object({}) });
+var VQ = external_exports2.record(external_exports2.string(), external_exports2.unknown());
+var O = external_exports2.object({ text: external_exports2.object({}).optional().describe("Host supports text content blocks."), image: external_exports2.object({}).optional().describe("Host supports image content blocks."), audio: external_exports2.object({}).optional().describe("Host supports audio content blocks."), resource: external_exports2.object({}).optional().describe("Host supports resource content blocks."), resourceLink: external_exports2.object({}).optional().describe("Host supports resource link content blocks."), structuredContent: external_exports2.object({}).optional().describe("Host supports structured content.") });
+var DQ = external_exports2.object({ method: external_exports2.literal("ui/notifications/request-teardown"), params: external_exports2.object({}).optional() });
+var d = external_exports2.object({ experimental: external_exports2.record(external_exports2.string(), external_exports2.record(external_exports2.string(), external_exports2.any()).describe("Experimental features keyed by identifier.")).optional().describe("Experimental features keyed by identifier."), openLinks: external_exports2.object({}).optional().describe("Host supports opening external URLs."), downloadFile: external_exports2.object({}).optional().describe("Host supports file downloads via ui/download-file."), serverTools: external_exports2.object({ listChanged: external_exports2.boolean().optional().describe("Host supports tools/list_changed notifications.") }).optional().describe("Host can proxy tool calls to the MCP server."), serverResources: external_exports2.object({ listChanged: external_exports2.boolean().optional().describe("Host supports resources/list_changed notifications.") }).optional().describe("Host can proxy resource reads to the MCP server."), logging: external_exports2.object({}).optional().describe("Host accepts log messages."), sandbox: external_exports2.object({ permissions: j.optional().describe("Permissions granted by the host (camera, microphone, geolocation)."), csp: Y.optional().describe("CSP domains approved by the host.") }).optional().describe("Sandbox configuration applied by the host."), updateModelContext: O.optional().describe("Host accepts context updates (ui/update-model-context) to be included in the model's context for future turns."), message: O.optional().describe("Host supports receiving content messages (ui/message) from the view."), sampling: external_exports2.object({ tools: external_exports2.object({}).optional().describe("Host supports tool use via `tools` and `toolChoice` parameters.") }).optional().describe("Host supports LLM sampling (sampling/createMessage) from the view.\nMirrors the MCP `ClientCapabilities.sampling` shape so hosts can pass it through.") });
+var h = external_exports2.object({ experimental: external_exports2.record(external_exports2.string(), external_exports2.record(external_exports2.string(), external_exports2.any()).describe("Experimental features keyed by identifier.")).optional().describe("Experimental features keyed by identifier."), tools: external_exports2.object({ listChanged: external_exports2.boolean().optional().describe("App supports tools/list_changed notifications.") }).optional().describe("App exposes MCP-style tools that the host can call."), availableDisplayModes: external_exports2.array(K).optional().describe("Display modes the app supports.") });
+var LQ = external_exports2.object({ method: external_exports2.literal("ui/notifications/initialized"), params: external_exports2.object({}).optional() });
+var WQ = external_exports2.object({ csp: Y.optional().describe("Content Security Policy configuration for UI resources."), permissions: j.optional().describe("Sandbox permissions requested by the UI resource."), domain: external_exports2.string().optional().describe(`Dedicated origin for view sandbox.
+
+Useful when views need stable, dedicated origins for OAuth callbacks, CORS policies, or API key allowlists.
+
+**Host-dependent:** The format and validation rules for this field are determined by each host. Servers MUST consult host-specific documentation for the expected domain format. Common patterns include:
+- Hash-based subdomains (e.g., \`{hash}.claudemcpcontent.com\`)
+- URL-derived subdomains (e.g., \`www-example-com.oaiusercontent.com\`)
+
+If omitted, host uses default sandbox origin (typically per-conversation).`), prefersBorder: external_exports2.boolean().optional().describe(`Visual boundary preference - true if view prefers a visible border.
+
+Boolean requesting whether a visible border and background is provided by the host. Specifying an explicit value for this is recommended because hosts' defaults may vary.
+
+- \`true\`: request visible border + background
+- \`false\`: request no visible border + background
+- omitted: host decides border`) });
+var BQ = external_exports2.object({ method: external_exports2.literal("ui/request-display-mode"), params: external_exports2.object({ mode: K.describe("The display mode being requested.") }) });
+var R = external_exports2.object({ mode: K.describe("The display mode that was actually set. May differ from requested if not supported.") }).passthrough();
+var m = external_exports2.union([external_exports2.literal("model"), external_exports2.literal("app")]).describe("Tool visibility scope - who can access the tool.");
+var GQ = external_exports2.object({ resourceUri: external_exports2.string().optional(), visibility: external_exports2.array(m).optional().describe(`Who can access this tool. Default: ["model", "app"]
+- "model": Tool visible to and callable by the agent
+- "app": Tool callable by the app from this server only`), csp: external_exports2.never().optional(), permissions: external_exports2.never().optional() });
+var dQ = external_exports2.object({ mimeTypes: external_exports2.array(external_exports2.string()).optional().describe('Array of supported MIME types for UI resources.\nMust include `"text/html;profile=mcp-app"` for MCP Apps support.') });
+var KQ = external_exports2.object({ method: external_exports2.literal("ui/download-file"), params: external_exports2.object({ contents: external_exports2.array(external_exports2.union([EmbeddedResourceSchema, ResourceLinkSchema])).describe("Resource contents to download \u2014 embedded (inline data) or linked (host fetches). Uses standard MCP resource types.") }) });
+var NQ = external_exports2.object({ method: external_exports2.literal("ui/message"), params: external_exports2.object({ role: external_exports2.literal("user").describe('Message role, currently only "user" is supported.'), content: external_exports2.array(ContentBlockSchema).describe("Message content blocks (text, image, etc.).") }) });
+var YQ = external_exports2.object({ method: external_exports2.literal("ui/notifications/sandbox-resource-ready"), params: external_exports2.object({ html: external_exports2.string().describe("HTML content to load into the inner iframe."), sandbox: external_exports2.string().optional().describe("Optional override for the inner iframe's sandbox attribute."), csp: Y.optional().describe("CSP configuration from resource metadata."), permissions: j.optional().describe("Sandbox permissions from resource metadata.") }) });
+var U = external_exports2.object({ method: external_exports2.literal("ui/notifications/tool-result"), params: CallToolResultSchema.describe("Standard MCP tool execution result.") });
+var T = external_exports2.object({ toolInfo: external_exports2.object({ id: RequestIdSchema.optional().describe("JSON-RPC id of the tools/call request."), tool: ToolSchema.describe("Tool definition including name, inputSchema, etc.") }).optional().describe("Metadata of the tool call that instantiated this App."), theme: v.optional().describe("Current color theme preference."), styles: u.optional().describe("Style configuration for theming the app."), displayMode: K.optional().describe("How the UI is currently displayed."), availableDisplayModes: external_exports2.array(K).optional().describe("Display modes the host supports."), containerDimensions: external_exports2.union([external_exports2.object({ height: external_exports2.number().describe("Fixed container height in pixels.") }), external_exports2.object({ maxHeight: external_exports2.union([external_exports2.number(), external_exports2.undefined()]).optional().describe("Maximum container height in pixels.") })]).and(external_exports2.union([external_exports2.object({ width: external_exports2.number().describe("Fixed container width in pixels.") }), external_exports2.object({ maxWidth: external_exports2.union([external_exports2.number(), external_exports2.undefined()]).optional().describe("Maximum container width in pixels.") })])).optional().describe(`Container dimensions. Represents the dimensions of the iframe or other
+container holding the app. Specify either width or maxWidth, and either height or maxHeight.`), locale: external_exports2.string().optional().describe("User's language and region preference in BCP 47 format."), timeZone: external_exports2.string().optional().describe("User's timezone in IANA format."), userAgent: external_exports2.string().optional().describe("Host application identifier."), platform: external_exports2.union([external_exports2.literal("web"), external_exports2.literal("desktop"), external_exports2.literal("mobile")]).optional().describe("Platform type for responsive design decisions."), deviceCapabilities: external_exports2.object({ touch: external_exports2.boolean().optional().describe("Whether the device supports touch input."), hover: external_exports2.boolean().optional().describe("Whether the device supports hover interactions.") }).optional().describe("Device input capabilities."), safeAreaInsets: external_exports2.object({ top: external_exports2.number().describe("Top safe area inset in pixels."), right: external_exports2.number().describe("Right safe area inset in pixels."), bottom: external_exports2.number().describe("Bottom safe area inset in pixels."), left: external_exports2.number().describe("Left safe area inset in pixels.") }).optional().describe("Mobile safe area boundaries in pixels.") }).passthrough();
+var k = external_exports2.object({ method: external_exports2.literal("ui/notifications/host-context-changed"), params: T.describe("Partial context update containing only changed fields.") });
+var jQ = external_exports2.object({ method: external_exports2.literal("ui/update-model-context"), params: external_exports2.object({ content: external_exports2.array(ContentBlockSchema).optional().describe("Context content blocks (text, image, etc.)."), structuredContent: external_exports2.record(external_exports2.string(), external_exports2.unknown().describe("Structured content for machine-readable context data.")).optional().describe("Structured content for machine-readable context data.") }) });
+var FQ = external_exports2.object({ method: external_exports2.literal("ui/initialize"), params: external_exports2.object({ appInfo: ImplementationSchema.describe("App identification (name and version)."), appCapabilities: h.describe("Features and capabilities this app provides."), protocolVersion: external_exports2.string().describe("Protocol version this app supports.") }) });
+var M = external_exports2.object({ protocolVersion: external_exports2.string().describe('Negotiated protocol version string (e.g., "2025-11-21").'), hostInfo: ImplementationSchema.describe("Host application identification and version."), hostCapabilities: d.describe("Features and capabilities provided by the host."), hostContext: T.describe("Rich context about the host environment.") }).passthrough();
+var C = "ui/resourceUri";
+var p = "text/html;profile=mcp-app";
+function K3(Z, $, J, X) {
+  let V = J._meta, D = V.ui, L = V[C], W = V;
+  if (D?.resourceUri && !L) W = { ...V, [C]: D.resourceUri };
+  else if (L && !D?.resourceUri) W = { ...V, ui: { ...D, resourceUri: L } };
+  return Z.registerTool($, { ...J, _meta: W }, X);
+}
+function N3(Z, $, J, X, V) {
+  return Z.registerResource($, J, { mimeType: p, ...X }, V);
 }
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
@@ -28120,7 +28215,7 @@ var McpServer = class {
     let task = createTaskResult.task;
     const pollInterval = task.pollInterval ?? 5e3;
     while (task.status !== "completed" && task.status !== "failed" && task.status !== "cancelled") {
-      await new Promise((resolve2) => setTimeout(resolve2, pollInterval));
+      await new Promise((resolve3) => setTimeout(resolve3, pollInterval));
       const updatedTask = await extra.taskStore.getTask(taskId);
       if (!updatedTask) {
         throw new McpError(ErrorCode.InternalError, `Task ${taskId} not found during polling`);
@@ -28784,191 +28879,1034 @@ var StdioServerTransport = class {
     this.onclose?.();
   }
   send(message) {
-    return new Promise((resolve2) => {
+    return new Promise((resolve3) => {
       const json2 = serializeMessage(message);
       if (this._stdout.write(json2)) {
-        resolve2();
+        resolve3();
       } else {
-        this._stdout.once("drain", resolve2);
+        this._stdout.once("drain", resolve3);
       }
     });
   }
 };
 
-// node_modules/@modelcontextprotocol/ext-apps/dist/src/server/index.js
-init_v4();
-var r = ((Z) => typeof __require < "u" ? __require : typeof Proxy < "u" ? new Proxy(Z, { get: ($, J) => (typeof __require < "u" ? __require : $)[J] }) : Z)(function(Z) {
-  if (typeof __require < "u") return __require.apply(this, arguments);
-  throw Error('Dynamic require of "' + Z + '" is not supported');
-});
-var v = external_exports2.union([external_exports2.literal("light"), external_exports2.literal("dark")]).describe("Color theme preference for the host environment.");
-var K = external_exports2.union([external_exports2.literal("inline"), external_exports2.literal("fullscreen"), external_exports2.literal("pip")]).describe("Display mode for UI presentation.");
-var QQ = external_exports2.union([external_exports2.literal("--color-background-primary"), external_exports2.literal("--color-background-secondary"), external_exports2.literal("--color-background-tertiary"), external_exports2.literal("--color-background-inverse"), external_exports2.literal("--color-background-ghost"), external_exports2.literal("--color-background-info"), external_exports2.literal("--color-background-danger"), external_exports2.literal("--color-background-success"), external_exports2.literal("--color-background-warning"), external_exports2.literal("--color-background-disabled"), external_exports2.literal("--color-text-primary"), external_exports2.literal("--color-text-secondary"), external_exports2.literal("--color-text-tertiary"), external_exports2.literal("--color-text-inverse"), external_exports2.literal("--color-text-ghost"), external_exports2.literal("--color-text-info"), external_exports2.literal("--color-text-danger"), external_exports2.literal("--color-text-success"), external_exports2.literal("--color-text-warning"), external_exports2.literal("--color-text-disabled"), external_exports2.literal("--color-border-primary"), external_exports2.literal("--color-border-secondary"), external_exports2.literal("--color-border-tertiary"), external_exports2.literal("--color-border-inverse"), external_exports2.literal("--color-border-ghost"), external_exports2.literal("--color-border-info"), external_exports2.literal("--color-border-danger"), external_exports2.literal("--color-border-success"), external_exports2.literal("--color-border-warning"), external_exports2.literal("--color-border-disabled"), external_exports2.literal("--color-ring-primary"), external_exports2.literal("--color-ring-secondary"), external_exports2.literal("--color-ring-inverse"), external_exports2.literal("--color-ring-info"), external_exports2.literal("--color-ring-danger"), external_exports2.literal("--color-ring-success"), external_exports2.literal("--color-ring-warning"), external_exports2.literal("--font-sans"), external_exports2.literal("--font-mono"), external_exports2.literal("--font-weight-normal"), external_exports2.literal("--font-weight-medium"), external_exports2.literal("--font-weight-semibold"), external_exports2.literal("--font-weight-bold"), external_exports2.literal("--font-text-xs-size"), external_exports2.literal("--font-text-sm-size"), external_exports2.literal("--font-text-md-size"), external_exports2.literal("--font-text-lg-size"), external_exports2.literal("--font-heading-xs-size"), external_exports2.literal("--font-heading-sm-size"), external_exports2.literal("--font-heading-md-size"), external_exports2.literal("--font-heading-lg-size"), external_exports2.literal("--font-heading-xl-size"), external_exports2.literal("--font-heading-2xl-size"), external_exports2.literal("--font-heading-3xl-size"), external_exports2.literal("--font-text-xs-line-height"), external_exports2.literal("--font-text-sm-line-height"), external_exports2.literal("--font-text-md-line-height"), external_exports2.literal("--font-text-lg-line-height"), external_exports2.literal("--font-heading-xs-line-height"), external_exports2.literal("--font-heading-sm-line-height"), external_exports2.literal("--font-heading-md-line-height"), external_exports2.literal("--font-heading-lg-line-height"), external_exports2.literal("--font-heading-xl-line-height"), external_exports2.literal("--font-heading-2xl-line-height"), external_exports2.literal("--font-heading-3xl-line-height"), external_exports2.literal("--border-radius-xs"), external_exports2.literal("--border-radius-sm"), external_exports2.literal("--border-radius-md"), external_exports2.literal("--border-radius-lg"), external_exports2.literal("--border-radius-xl"), external_exports2.literal("--border-radius-full"), external_exports2.literal("--border-width-regular"), external_exports2.literal("--shadow-hairline"), external_exports2.literal("--shadow-sm"), external_exports2.literal("--shadow-md"), external_exports2.literal("--shadow-lg")]).describe("CSS variable keys available to MCP apps for theming.");
-var ZQ = external_exports2.record(QQ.describe(`Style variables for theming MCP apps.
-
-Individual style keys are optional - hosts may provide any subset of these values.
-Values are strings containing CSS values (colors, sizes, font stacks, etc.).
-
-Note: This type uses \`Record<K, string | undefined>\` rather than \`Partial<Record<K, string>>\`
-for compatibility with Zod schema generation. Both are functionally equivalent for validation.`), external_exports2.union([external_exports2.string(), external_exports2.undefined()]).describe(`Style variables for theming MCP apps.
-
-Individual style keys are optional - hosts may provide any subset of these values.
-Values are strings containing CSS values (colors, sizes, font stacks, etc.).
-
-Note: This type uses \`Record<K, string | undefined>\` rather than \`Partial<Record<K, string>>\`
-for compatibility with Zod schema generation. Both are functionally equivalent for validation.`)).describe(`Style variables for theming MCP apps.
-
-Individual style keys are optional - hosts may provide any subset of these values.
-Values are strings containing CSS values (colors, sizes, font stacks, etc.).
-
-Note: This type uses \`Record<K, string | undefined>\` rather than \`Partial<Record<K, string>>\`
-for compatibility with Zod schema generation. Both are functionally equivalent for validation.`);
-var $Q = external_exports2.object({ method: external_exports2.literal("ui/open-link"), params: external_exports2.object({ url: external_exports2.string().describe("URL to open in the host's browser") }) });
-var I = external_exports2.object({ isError: external_exports2.boolean().optional().describe("True if the host failed to open the URL (e.g., due to security policy).") }).passthrough();
-var P = external_exports2.object({ isError: external_exports2.boolean().optional().describe("True if the download failed (e.g., user cancelled or host denied).") }).passthrough();
-var w = external_exports2.object({ isError: external_exports2.boolean().optional().describe("True if the host rejected or failed to deliver the message.") }).passthrough();
-var JQ = external_exports2.object({ method: external_exports2.literal("ui/notifications/sandbox-proxy-ready"), params: external_exports2.object({}) });
-var Y = external_exports2.object({ connectDomains: external_exports2.array(external_exports2.string()).optional().describe(`Origins for network requests (fetch/XHR/WebSocket).
-
-- Maps to CSP \`connect-src\` directive
-- Empty or omitted \u2192 no network connections (secure default)`), resourceDomains: external_exports2.array(external_exports2.string()).optional().describe("Origins for static resources (images, scripts, stylesheets, fonts, media).\n\n- Maps to CSP `img-src`, `script-src`, `style-src`, `font-src`, `media-src` directives\n- Wildcard subdomains supported: `https://*.example.com`\n- Empty or omitted \u2192 no network resources (secure default)"), frameDomains: external_exports2.array(external_exports2.string()).optional().describe("Origins for nested iframes.\n\n- Maps to CSP `frame-src` directive\n- Empty or omitted \u2192 no nested iframes allowed (`frame-src 'none'`)"), baseUriDomains: external_exports2.array(external_exports2.string()).optional().describe("Allowed base URIs for the document.\n\n- Maps to CSP `base-uri` directive\n- Empty or omitted \u2192 only same origin allowed (`base-uri 'self'`)") });
-var j = external_exports2.object({ camera: external_exports2.object({}).optional().describe("Request camera access.\n\nMaps to Permission Policy `camera` feature."), microphone: external_exports2.object({}).optional().describe("Request microphone access.\n\nMaps to Permission Policy `microphone` feature."), geolocation: external_exports2.object({}).optional().describe("Request geolocation access.\n\nMaps to Permission Policy `geolocation` feature."), clipboardWrite: external_exports2.object({}).optional().describe("Request clipboard write access.\n\nMaps to Permission Policy `clipboard-write` feature.") });
-var XQ = external_exports2.object({ method: external_exports2.literal("ui/notifications/size-changed"), params: external_exports2.object({ width: external_exports2.number().optional().describe("New width in pixels."), height: external_exports2.number().optional().describe("New height in pixels.") }) });
-var H = external_exports2.object({ method: external_exports2.literal("ui/notifications/tool-input"), params: external_exports2.object({ arguments: external_exports2.record(external_exports2.string(), external_exports2.unknown().describe("Complete tool call arguments as key-value pairs.")).optional().describe("Complete tool call arguments as key-value pairs.") }) });
-var _ = external_exports2.object({ method: external_exports2.literal("ui/notifications/tool-input-partial"), params: external_exports2.object({ arguments: external_exports2.record(external_exports2.string(), external_exports2.unknown().describe("Partial tool call arguments (incomplete, may change).")).optional().describe("Partial tool call arguments (incomplete, may change).") }) });
-var A = external_exports2.object({ method: external_exports2.literal("ui/notifications/tool-cancelled"), params: external_exports2.object({ reason: external_exports2.string().optional().describe('Optional reason for the cancellation (e.g., "user action", "timeout").') }) });
-var f = external_exports2.object({ fonts: external_exports2.string().optional() });
-var u = external_exports2.object({ variables: ZQ.optional().describe("CSS variables for theming the app."), css: f.optional().describe("CSS blocks that apps can inject.") });
-var E = external_exports2.object({ method: external_exports2.literal("ui/resource-teardown"), params: external_exports2.object({}) });
-var VQ = external_exports2.record(external_exports2.string(), external_exports2.unknown());
-var O = external_exports2.object({ text: external_exports2.object({}).optional().describe("Host supports text content blocks."), image: external_exports2.object({}).optional().describe("Host supports image content blocks."), audio: external_exports2.object({}).optional().describe("Host supports audio content blocks."), resource: external_exports2.object({}).optional().describe("Host supports resource content blocks."), resourceLink: external_exports2.object({}).optional().describe("Host supports resource link content blocks."), structuredContent: external_exports2.object({}).optional().describe("Host supports structured content.") });
-var DQ = external_exports2.object({ method: external_exports2.literal("ui/notifications/request-teardown"), params: external_exports2.object({}).optional() });
-var d = external_exports2.object({ experimental: external_exports2.record(external_exports2.string(), external_exports2.record(external_exports2.string(), external_exports2.any()).describe("Experimental features keyed by identifier.")).optional().describe("Experimental features keyed by identifier."), openLinks: external_exports2.object({}).optional().describe("Host supports opening external URLs."), downloadFile: external_exports2.object({}).optional().describe("Host supports file downloads via ui/download-file."), serverTools: external_exports2.object({ listChanged: external_exports2.boolean().optional().describe("Host supports tools/list_changed notifications.") }).optional().describe("Host can proxy tool calls to the MCP server."), serverResources: external_exports2.object({ listChanged: external_exports2.boolean().optional().describe("Host supports resources/list_changed notifications.") }).optional().describe("Host can proxy resource reads to the MCP server."), logging: external_exports2.object({}).optional().describe("Host accepts log messages."), sandbox: external_exports2.object({ permissions: j.optional().describe("Permissions granted by the host (camera, microphone, geolocation)."), csp: Y.optional().describe("CSP domains approved by the host.") }).optional().describe("Sandbox configuration applied by the host."), updateModelContext: O.optional().describe("Host accepts context updates (ui/update-model-context) to be included in the model's context for future turns."), message: O.optional().describe("Host supports receiving content messages (ui/message) from the view."), sampling: external_exports2.object({ tools: external_exports2.object({}).optional().describe("Host supports tool use via `tools` and `toolChoice` parameters.") }).optional().describe("Host supports LLM sampling (sampling/createMessage) from the view.\nMirrors the MCP `ClientCapabilities.sampling` shape so hosts can pass it through.") });
-var h = external_exports2.object({ experimental: external_exports2.record(external_exports2.string(), external_exports2.record(external_exports2.string(), external_exports2.any()).describe("Experimental features keyed by identifier.")).optional().describe("Experimental features keyed by identifier."), tools: external_exports2.object({ listChanged: external_exports2.boolean().optional().describe("App supports tools/list_changed notifications.") }).optional().describe("App exposes MCP-style tools that the host can call."), availableDisplayModes: external_exports2.array(K).optional().describe("Display modes the app supports.") });
-var LQ = external_exports2.object({ method: external_exports2.literal("ui/notifications/initialized"), params: external_exports2.object({}).optional() });
-var WQ = external_exports2.object({ csp: Y.optional().describe("Content Security Policy configuration for UI resources."), permissions: j.optional().describe("Sandbox permissions requested by the UI resource."), domain: external_exports2.string().optional().describe(`Dedicated origin for view sandbox.
-
-Useful when views need stable, dedicated origins for OAuth callbacks, CORS policies, or API key allowlists.
-
-**Host-dependent:** The format and validation rules for this field are determined by each host. Servers MUST consult host-specific documentation for the expected domain format. Common patterns include:
-- Hash-based subdomains (e.g., \`{hash}.claudemcpcontent.com\`)
-- URL-derived subdomains (e.g., \`www-example-com.oaiusercontent.com\`)
-
-If omitted, host uses default sandbox origin (typically per-conversation).`), prefersBorder: external_exports2.boolean().optional().describe(`Visual boundary preference - true if view prefers a visible border.
-
-Boolean requesting whether a visible border and background is provided by the host. Specifying an explicit value for this is recommended because hosts' defaults may vary.
-
-- \`true\`: request visible border + background
-- \`false\`: request no visible border + background
-- omitted: host decides border`) });
-var BQ = external_exports2.object({ method: external_exports2.literal("ui/request-display-mode"), params: external_exports2.object({ mode: K.describe("The display mode being requested.") }) });
-var R = external_exports2.object({ mode: K.describe("The display mode that was actually set. May differ from requested if not supported.") }).passthrough();
-var m = external_exports2.union([external_exports2.literal("model"), external_exports2.literal("app")]).describe("Tool visibility scope - who can access the tool.");
-var GQ = external_exports2.object({ resourceUri: external_exports2.string().optional(), visibility: external_exports2.array(m).optional().describe(`Who can access this tool. Default: ["model", "app"]
-- "model": Tool visible to and callable by the agent
-- "app": Tool callable by the app from this server only`), csp: external_exports2.never().optional(), permissions: external_exports2.never().optional() });
-var dQ = external_exports2.object({ mimeTypes: external_exports2.array(external_exports2.string()).optional().describe('Array of supported MIME types for UI resources.\nMust include `"text/html;profile=mcp-app"` for MCP Apps support.') });
-var KQ = external_exports2.object({ method: external_exports2.literal("ui/download-file"), params: external_exports2.object({ contents: external_exports2.array(external_exports2.union([EmbeddedResourceSchema, ResourceLinkSchema])).describe("Resource contents to download \u2014 embedded (inline data) or linked (host fetches). Uses standard MCP resource types.") }) });
-var NQ = external_exports2.object({ method: external_exports2.literal("ui/message"), params: external_exports2.object({ role: external_exports2.literal("user").describe('Message role, currently only "user" is supported.'), content: external_exports2.array(ContentBlockSchema).describe("Message content blocks (text, image, etc.).") }) });
-var YQ = external_exports2.object({ method: external_exports2.literal("ui/notifications/sandbox-resource-ready"), params: external_exports2.object({ html: external_exports2.string().describe("HTML content to load into the inner iframe."), sandbox: external_exports2.string().optional().describe("Optional override for the inner iframe's sandbox attribute."), csp: Y.optional().describe("CSP configuration from resource metadata."), permissions: j.optional().describe("Sandbox permissions from resource metadata.") }) });
-var U = external_exports2.object({ method: external_exports2.literal("ui/notifications/tool-result"), params: CallToolResultSchema.describe("Standard MCP tool execution result.") });
-var T = external_exports2.object({ toolInfo: external_exports2.object({ id: RequestIdSchema.optional().describe("JSON-RPC id of the tools/call request."), tool: ToolSchema.describe("Tool definition including name, inputSchema, etc.") }).optional().describe("Metadata of the tool call that instantiated this App."), theme: v.optional().describe("Current color theme preference."), styles: u.optional().describe("Style configuration for theming the app."), displayMode: K.optional().describe("How the UI is currently displayed."), availableDisplayModes: external_exports2.array(K).optional().describe("Display modes the host supports."), containerDimensions: external_exports2.union([external_exports2.object({ height: external_exports2.number().describe("Fixed container height in pixels.") }), external_exports2.object({ maxHeight: external_exports2.union([external_exports2.number(), external_exports2.undefined()]).optional().describe("Maximum container height in pixels.") })]).and(external_exports2.union([external_exports2.object({ width: external_exports2.number().describe("Fixed container width in pixels.") }), external_exports2.object({ maxWidth: external_exports2.union([external_exports2.number(), external_exports2.undefined()]).optional().describe("Maximum container width in pixels.") })])).optional().describe(`Container dimensions. Represents the dimensions of the iframe or other
-container holding the app. Specify either width or maxWidth, and either height or maxHeight.`), locale: external_exports2.string().optional().describe("User's language and region preference in BCP 47 format."), timeZone: external_exports2.string().optional().describe("User's timezone in IANA format."), userAgent: external_exports2.string().optional().describe("Host application identifier."), platform: external_exports2.union([external_exports2.literal("web"), external_exports2.literal("desktop"), external_exports2.literal("mobile")]).optional().describe("Platform type for responsive design decisions."), deviceCapabilities: external_exports2.object({ touch: external_exports2.boolean().optional().describe("Whether the device supports touch input."), hover: external_exports2.boolean().optional().describe("Whether the device supports hover interactions.") }).optional().describe("Device input capabilities."), safeAreaInsets: external_exports2.object({ top: external_exports2.number().describe("Top safe area inset in pixels."), right: external_exports2.number().describe("Right safe area inset in pixels."), bottom: external_exports2.number().describe("Bottom safe area inset in pixels."), left: external_exports2.number().describe("Left safe area inset in pixels.") }).optional().describe("Mobile safe area boundaries in pixels.") }).passthrough();
-var k = external_exports2.object({ method: external_exports2.literal("ui/notifications/host-context-changed"), params: T.describe("Partial context update containing only changed fields.") });
-var jQ = external_exports2.object({ method: external_exports2.literal("ui/update-model-context"), params: external_exports2.object({ content: external_exports2.array(ContentBlockSchema).optional().describe("Context content blocks (text, image, etc.)."), structuredContent: external_exports2.record(external_exports2.string(), external_exports2.unknown().describe("Structured content for machine-readable context data.")).optional().describe("Structured content for machine-readable context data.") }) });
-var FQ = external_exports2.object({ method: external_exports2.literal("ui/initialize"), params: external_exports2.object({ appInfo: ImplementationSchema.describe("App identification (name and version)."), appCapabilities: h.describe("Features and capabilities this app provides."), protocolVersion: external_exports2.string().describe("Protocol version this app supports.") }) });
-var M = external_exports2.object({ protocolVersion: external_exports2.string().describe('Negotiated protocol version string (e.g., "2025-11-21").'), hostInfo: ImplementationSchema.describe("Host application identification and version."), hostCapabilities: d.describe("Features and capabilities provided by the host."), hostContext: T.describe("Rich context about the host environment.") }).passthrough();
-var C = "ui/resourceUri";
-var p = "text/html;profile=mcp-app";
-function K3(Z, $, J, X) {
-  let V = J._meta, D = V.ui, L = V[C], W = V;
-  if (D?.resourceUri && !L) W = { ...V, [C]: D.resourceUri };
-  else if (L && !D?.resourceUri) W = { ...V, ui: { ...D, resourceUri: L } };
-  return Z.registerTool($, { ...J, _meta: W }, X);
-}
-function N3(Z, $, J, X, V) {
-  return Z.registerResource($, J, { mimeType: p, ...X }, V);
-}
-
 // src/store.ts
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { randomUUID as randomUUID2 } from "node:crypto";
+import { existsSync as existsSync2, readFileSync, statSync } from "node:fs";
+import { join as join2 } from "node:path";
+
+// src/paths.ts
+import { randomUUID } from "node:crypto";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  renameSync,
+  unlinkSync,
+  writeFileSync
+} from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join } from "node:path";
-var MAX_HISTORY = 20;
-function parseDataDir() {
-  for (const arg of process.argv.slice(2)) {
+import { dirname, join, resolve } from "node:path";
+var RETRYABLE_RENAME_CODES = /* @__PURE__ */ new Set(["EPERM", "EBUSY", "EACCES"]);
+var MAX_RENAME_ATTEMPTS = 5;
+function sleepSync(ms) {
+  if (ms <= 0) return;
+  try {
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+  } catch {
+    const deadline = Date.now() + ms;
+    while (Date.now() < deadline) {
+    }
+  }
+}
+function isUsablePathValue(val) {
+  if (typeof val !== "string") return false;
+  const trimmed = val.trim();
+  return trimmed.length > 0 && !trimmed.includes("${PLUGIN_DATA}");
+}
+function resolveDataDir(argv = process.argv.slice(2), env = process.env) {
+  if (isUsablePathValue(env.PLUGIN_DATA)) {
+    return resolve(env.PLUGIN_DATA.trim());
+  }
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (!arg) continue;
     if (arg.startsWith("--data-dir=")) {
-      const val = arg.slice("--data-dir=".length).trim();
-      if (val && !val.includes("${PLUGIN_DATA}")) {
-        return val;
+      const val = arg.slice("--data-dir=".length);
+      if (isUsablePathValue(val)) {
+        return resolve(val.trim());
+      }
+    } else if (arg === "--data-dir") {
+      const next = argv[i + 1];
+      if (isUsablePathValue(next)) {
+        return resolve(next.trim());
       }
     }
   }
   return join(homedir(), ".gemini", "antigravity", "chat-renamer-data");
 }
-var DATA_DIR = parseDataDir();
-var STATE_PATH = join(DATA_DIR, "state.json");
-function emptyState() {
-  return { lastRename: null, history: [] };
+function getStateFilePath(dataDir) {
+  return join(dataDir, "state.json");
 }
-function loadState() {
+function getConfigFilePath(dataDir) {
+  return join(dataDir, "config.json");
+}
+function getHookStateFilePath(dataDir) {
+  return join(dataDir, "hook-state.json");
+}
+function atomicWriteJson(filePath, data) {
+  mkdirSync(dirname(filePath), { recursive: true });
+  const tmpPath = `${filePath}.${process.pid}.${randomUUID()}.tmp`;
+  const serialized = `${JSON.stringify(data, null, 2)}
+`;
   try {
-    if (!existsSync(STATE_PATH)) return emptyState();
-    const raw = readFileSync(STATE_PATH, "utf-8");
-    const parsed = JSON.parse(raw);
-    const history = Array.isArray(parsed.history) ? parsed.history.slice(0, MAX_HISTORY) : [];
-    const lastRename = parsed.lastRename && typeof parsed.lastRename === "object" ? parsed.lastRename : history[0] || null;
-    return { lastRename, history };
+    writeFileSync(tmpPath, serialized, { encoding: "utf-8", mode: 384 });
+    let lastErr = null;
+    for (let attempt = 1; attempt <= MAX_RENAME_ATTEMPTS; attempt += 1) {
+      try {
+        renameSync(tmpPath, filePath);
+        return;
+      } catch (err) {
+        lastErr = err;
+        const code = err && typeof err === "object" && "code" in err ? String(err.code) : "";
+        if (!RETRYABLE_RENAME_CODES.has(code) || attempt === MAX_RENAME_ATTEMPTS) {
+          throw err;
+        }
+        sleepSync(10 * attempt);
+      }
+    }
+    throw lastErr;
   } catch (err) {
-    console.error("[chat-renamer] Failed to load state:", err);
+    try {
+      if (existsSync(tmpPath)) {
+        unlinkSync(tmpPath);
+      }
+    } catch {
+    }
+    throw err;
+  }
+}
+function backupCorruptFile(filePath) {
+  if (!existsSync(filePath)) return null;
+  const backupPath = `${filePath}.corrupt.${Date.now()}`;
+  try {
+    renameSync(filePath, backupPath);
+    return backupPath;
+  } catch {
+    try {
+      copyFileSync(filePath, backupPath);
+      return backupPath;
+    } catch {
+      return null;
+    }
+  }
+}
+
+// src/types.ts
+var MAX_TITLE_LENGTH = 120;
+var MAX_HISTORY = 100;
+var MAX_CONVERSATIONS = 200;
+var MAX_UNDO_DEPTH = 10;
+var DEFAULT_CONFIG = {
+  schemaVersion: 1,
+  autoRename: {
+    enabled: true,
+    mode: "topic_pivot",
+    cadence: 4,
+    minSubstantiveLen: 25,
+    respectManualTitle: true
+  },
+  style: {
+    preset: "concise",
+    language: "auto",
+    maxWords: 6,
+    customTemplate: "",
+    stickyHint: false
+  },
+  autoTag: {
+    enabled: false,
+    taxonomy: ["bug", "feature", "refactor", "docs", "devops", "research", "testing"]
+  },
+  ui: {
+    locale: "auto"
+  }
+};
+
+// src/store.ts
+var CONTROL_CHARS_RE = /[\x00-\x1F\x7F]/g;
+var LINE_BREAK_OR_TAB_RE = /[\r\n\t]+/g;
+var BIDI_OVERRIDE_RE = /[\u202A-\u202E\u2066-\u2069]/g;
+var CONSECUTIVE_SPACES_RE = / {2,}/g;
+var MAX_ID_LENGTH = 128;
+var MAX_TAGS = 20;
+var MAX_TAG_LENGTH = 40;
+var MAX_CANDIDATES = 6;
+var MAX_CANDIDATE_LABEL_LENGTH = 40;
+var MAX_STYLE_LABEL_LENGTH = 40;
+var MAX_INVENTORY_ITEMS = 500;
+var MAX_SUMMARY_LENGTH = 300;
+var MAX_RUN_STATE_LENGTH = 40;
+var MAX_UPDATE_TIME_LENGTH = 64;
+var MAX_CUSTOM_TEMPLATE_LENGTH = 200;
+var VALID_RENAME_SOURCES = /* @__PURE__ */ new Set([
+  "auto",
+  "manual",
+  "undo",
+  "redo",
+  "pick",
+  "batch",
+  "organize"
+]);
+var VALID_AUTO_RENAME_MODES = /* @__PURE__ */ new Set([
+  "first_turn_only",
+  "topic_pivot",
+  "periodic"
+]);
+var VALID_STYLE_PRESETS = /* @__PURE__ */ new Set([
+  "concise",
+  "conventional",
+  "emoji",
+  "ticket",
+  "custom"
+]);
+var VALID_LANGUAGES = /* @__PURE__ */ new Set([
+  "auto",
+  "en",
+  "ru",
+  "de",
+  "fr",
+  "es",
+  "zh",
+  "ja"
+]);
+var VALID_UI_LOCALES = /* @__PURE__ */ new Set(["auto", "en", "ru"]);
+var UNTITLED_PATTERNS = /^(untitled|new chat|new conversation)$/i;
+function isPlainObject3(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function getEffectiveDataDir(overrideDataDir) {
+  return overrideDataDir ?? resolveDataDir(process.argv.slice(2), process.env);
+}
+function sanitizeId(raw) {
+  if (typeof raw !== "string") {
+    throw new Error("ID must be a non-empty string.");
+  }
+  const cleaned = raw.replace(CONTROL_CHARS_RE, "").replace(BIDI_OVERRIDE_RE, "").trim().slice(0, MAX_ID_LENGTH);
+  if (!cleaned) {
+    throw new Error("ID must not be empty.");
+  }
+  return cleaned;
+}
+function sanitizeTitle(raw) {
+  if (typeof raw !== "string") return "";
+  return raw.replace(LINE_BREAK_OR_TAB_RE, " ").replace(CONTROL_CHARS_RE, "").replace(BIDI_OVERRIDE_RE, "").replace(CONSECUTIVE_SPACES_RE, " ").trim().slice(0, MAX_TITLE_LENGTH);
+}
+function sanitizeTags(tags) {
+  if (!Array.isArray(tags)) return [];
+  const seen = /* @__PURE__ */ new Set();
+  const result = [];
+  for (const rawTag of tags) {
+    if (typeof rawTag !== "string") continue;
+    const cleaned = rawTag.replace(LINE_BREAK_OR_TAB_RE, " ").replace(CONTROL_CHARS_RE, "").replace(BIDI_OVERRIDE_RE, "").replace(CONSECUTIVE_SPACES_RE, " ").trim().toLowerCase().slice(0, MAX_TAG_LENGTH);
+    if (!cleaned || seen.has(cleaned)) continue;
+    seen.add(cleaned);
+    result.push(cleaned);
+    if (result.length >= MAX_TAGS) break;
+  }
+  return result;
+}
+function sanitizeShortText(raw, maxLen) {
+  if (typeof raw !== "string") return void 0;
+  const cleaned = raw.replace(LINE_BREAK_OR_TAB_RE, " ").replace(CONTROL_CHARS_RE, "").replace(BIDI_OVERRIDE_RE, "").replace(CONSECUTIVE_SPACES_RE, " ").trim().slice(0, maxLen);
+  return cleaned.length > 0 ? cleaned : void 0;
+}
+function sanitizeOptionalId(raw) {
+  if (typeof raw !== "string") return void 0;
+  const cleaned = raw.replace(CONTROL_CHARS_RE, "").replace(BIDI_OVERRIDE_RE, "").trim().slice(0, MAX_ID_LENGTH);
+  return cleaned.length > 0 ? cleaned : void 0;
+}
+function emptyState() {
+  return {
+    schemaVersion: 2,
+    lastRename: null,
+    conversations: {},
+    history: [],
+    candidates: null,
+    inventory: null
+  };
+}
+function cloneDefaultConfig() {
+  return {
+    schemaVersion: 1,
+    autoRename: { ...DEFAULT_CONFIG.autoRename },
+    style: { ...DEFAULT_CONFIG.style },
+    autoTag: {
+      enabled: DEFAULT_CONFIG.autoTag.enabled,
+      taxonomy: [...DEFAULT_CONFIG.autoTag.taxonomy]
+    },
+    ui: { ...DEFAULT_CONFIG.ui }
+  };
+}
+function normalizeSource(raw, isUndo) {
+  if (typeof raw === "string" && VALID_RENAME_SOURCES.has(raw)) {
+    return raw;
+  }
+  return isUndo ? "undo" : "manual";
+}
+function normalizeRecord(raw) {
+  if (!isPlainObject3(raw)) return null;
+  if (typeof raw.conversationId !== "string") return null;
+  let conversationId;
+  try {
+    conversationId = sanitizeId(raw.conversationId);
+  } catch {
+    return null;
+  }
+  const title = typeof raw.title === "string" ? sanitizeTitle(raw.title) : "";
+  const previousTitle = typeof raw.previousTitle === "string" ? sanitizeTitle(raw.previousTitle) : "";
+  const rawIsUndo = Boolean(raw.isUndo);
+  const source = normalizeSource(raw.source, rawIsUndo);
+  const isUndo = source === "undo" ? true : source === "redo" ? false : rawIsUndo;
+  let id;
+  if (typeof raw.id === "string") {
+    try {
+      id = sanitizeId(raw.id);
+    } catch {
+      id = randomUUID2();
+    }
+  } else {
+    id = randomUUID2();
+  }
+  const updatedAt = typeof raw.updatedAt === "string" && raw.updatedAt.trim().length > 0 ? raw.updatedAt.trim() : (/* @__PURE__ */ new Date()).toISOString();
+  const record2 = {
+    id,
+    conversationId,
+    title,
+    previousTitle,
+    isUndo,
+    source,
+    updatedAt
+  };
+  if (Array.isArray(raw.tags)) {
+    record2.tags = sanitizeTags(raw.tags);
+  }
+  return record2;
+}
+function parseTimestamp(iso) {
+  const ts = Date.parse(iso);
+  return Number.isFinite(ts) ? ts : 0;
+}
+function pruneConversations(conversations, pinnedKeepId) {
+  const entries = Object.entries(conversations);
+  if (entries.length <= MAX_CONVERSATIONS) return conversations;
+  entries.sort(([idA, stateA], [idB, stateB]) => {
+    if (pinnedKeepId) {
+      if (idA === pinnedKeepId && idB !== pinnedKeepId) return -1;
+      if (idB === pinnedKeepId && idA !== pinnedKeepId) return 1;
+    }
+    return parseTimestamp(stateB.updatedAt) - parseTimestamp(stateA.updatedAt);
+  });
+  const pruned = {};
+  for (const [id, conv] of entries.slice(0, MAX_CONVERSATIONS)) {
+    pruned[id] = conv;
+  }
+  return pruned;
+}
+function migrateV1ToV2(parsed) {
+  const rawHistory = Array.isArray(parsed.history) ? parsed.history : [];
+  const history = [];
+  for (const item of rawHistory) {
+    const rec = normalizeRecord(item);
+    if (rec) history.push(rec);
+    if (history.length >= MAX_HISTORY) break;
+  }
+  let lastRename = normalizeRecord(parsed.lastRename);
+  if (lastRename && history.length > 0) {
+    const head = history[0];
+    if (head && head.conversationId === lastRename.conversationId && head.title === lastRename.title && head.updatedAt === lastRename.updatedAt) {
+      lastRename = head;
+    }
+  } else if (!lastRename) {
+    lastRename = history[0] ?? null;
+  }
+  const chronological = [...history].reverse();
+  if (lastRename && !history.some((h2) => h2.id === lastRename.id)) {
+    chronological.push(lastRename);
+  }
+  const conversations = {};
+  for (const rec of chronological) {
+    const existing = conversations[rec.conversationId];
+    const conv = existing ?? {
+      conversationId: rec.conversationId,
+      currentTitle: rec.title,
+      undoStack: [],
+      redoStack: [],
+      lockedByManualEdit: false,
+      tags: [],
+      updatedAt: rec.updatedAt
+    };
+    conv.currentTitle = rec.title;
+    conv.updatedAt = rec.updatedAt;
+    if (rec.tags) {
+      conv.tags = [...rec.tags];
+    }
+    if (!rec.isUndo) {
+      conv.undoStack = [...conv.undoStack, rec].slice(-MAX_UNDO_DEPTH);
+    }
+    conversations[rec.conversationId] = conv;
+  }
+  return {
+    schemaVersion: 2,
+    lastRename,
+    conversations: pruneConversations(conversations, lastRename?.conversationId),
+    history,
+    candidates: null,
+    inventory: null
+  };
+}
+function normalizeCandidateSet(raw) {
+  if (!isPlainObject3(raw) || typeof raw.conversationId !== "string") return null;
+  let conversationId;
+  try {
+    conversationId = sanitizeId(raw.conversationId);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(raw.options)) return null;
+  const options = [];
+  for (const item of raw.options) {
+    if (!isPlainObject3(item)) continue;
+    const label = sanitizeShortText(item.label, MAX_CANDIDATE_LABEL_LENGTH);
+    const title = typeof item.title === "string" ? sanitizeTitle(item.title) : "";
+    if (!label || !title) continue;
+    const style = sanitizeShortText(item.style, MAX_STYLE_LABEL_LENGTH);
+    options.push(style ? { label, title, style } : { label, title });
+    if (options.length >= MAX_CANDIDATES) break;
+  }
+  if (options.length === 0) return null;
+  const createdAt = typeof raw.createdAt === "string" && raw.createdAt.trim().length > 0 ? raw.createdAt.trim() : (/* @__PURE__ */ new Date()).toISOString();
+  return { conversationId, options, createdAt };
+}
+function normalizeInventoryItem(raw) {
+  if (!isPlainObject3(raw) || typeof raw.conversationId !== "string") return null;
+  let conversationId;
+  try {
+    conversationId = sanitizeId(raw.conversationId);
+  } catch {
+    return null;
+  }
+  const title = typeof raw.title === "string" ? sanitizeTitle(raw.title) : "";
+  const summary = sanitizeShortText(raw.summary, MAX_SUMMARY_LENGTH);
+  const tags = sanitizeTags(raw.tags);
+  const conversationGroupId = sanitizeOptionalId(raw.conversationGroupId);
+  const runState = sanitizeShortText(raw.runState, MAX_RUN_STATE_LENGTH);
+  const updateTime = sanitizeShortText(raw.updateTime, MAX_UPDATE_TIME_LENGTH);
+  const item = {
+    conversationId,
+    title,
+    tags,
+    pinned: Boolean(raw.pinned),
+    starred: Boolean(raw.starred),
+    archived: Boolean(raw.archived)
+  };
+  if (summary !== void 0) item.summary = summary;
+  if (conversationGroupId !== void 0) item.conversationGroupId = conversationGroupId;
+  if (runState !== void 0) item.runState = runState;
+  if (updateTime !== void 0) item.updateTime = updateTime;
+  return item;
+}
+function isUntitledTitle(title) {
+  const trimmed = title.trim();
+  return trimmed.length === 0 || UNTITLED_PATTERNS.test(trimmed);
+}
+function normalizeInventory(raw) {
+  if (!isPlainObject3(raw) || !Array.isArray(raw.conversations)) return null;
+  const conversations = [];
+  for (const entry of raw.conversations) {
+    const item = normalizeInventoryItem(entry);
+    if (item) conversations.push(item);
+    if (conversations.length >= MAX_INVENTORY_ITEMS) break;
+  }
+  const syncedAt = typeof raw.syncedAt === "string" && raw.syncedAt.trim().length > 0 ? raw.syncedAt.trim() : (/* @__PURE__ */ new Date()).toISOString();
+  return {
+    syncedAt,
+    totalCount: conversations.length,
+    untitledCount: conversations.filter((item) => isUntitledTitle(item.title)).length,
+    conversations
+  };
+}
+function normalizeConversationState(rawKey, raw) {
+  if (!isPlainObject3(raw)) return null;
+  let conversationId;
+  try {
+    conversationId = sanitizeId(
+      typeof raw.conversationId === "string" ? raw.conversationId : rawKey
+    );
+  } catch {
+    return null;
+  }
+  const undoStack = [];
+  if (Array.isArray(raw.undoStack)) {
+    for (const item of raw.undoStack) {
+      const rec = normalizeRecord(item);
+      if (rec) undoStack.push(rec);
+    }
+  }
+  const redoStack = [];
+  if (Array.isArray(raw.redoStack)) {
+    for (const item of raw.redoStack) {
+      const rec = normalizeRecord(item);
+      if (rec) redoStack.push(rec);
+    }
+  }
+  const conv = {
+    conversationId,
+    currentTitle: typeof raw.currentTitle === "string" ? sanitizeTitle(raw.currentTitle) : "",
+    undoStack: undoStack.slice(-MAX_UNDO_DEPTH),
+    redoStack: redoStack.slice(-MAX_UNDO_DEPTH),
+    lockedByManualEdit: Boolean(raw.lockedByManualEdit),
+    tags: sanitizeTags(raw.tags),
+    updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt.trim().length > 0 ? raw.updatedAt.trim() : (/* @__PURE__ */ new Date()).toISOString()
+  };
+  if (typeof raw.pinned === "boolean") conv.pinned = raw.pinned;
+  if (typeof raw.starred === "boolean") conv.starred = raw.starred;
+  if (typeof raw.archived === "boolean") conv.archived = raw.archived;
+  const groupId = sanitizeOptionalId(raw.conversationGroupId);
+  if (groupId !== void 0) conv.conversationGroupId = groupId;
+  return conv;
+}
+function normalizeV2State(parsed) {
+  const history = [];
+  if (Array.isArray(parsed.history)) {
+    for (const item of parsed.history) {
+      const rec = normalizeRecord(item);
+      if (rec) history.push(rec);
+      if (history.length >= MAX_HISTORY) break;
+    }
+  }
+  const lastRename = normalizeRecord(parsed.lastRename) ?? history[0] ?? null;
+  const conversations = {};
+  if (isPlainObject3(parsed.conversations)) {
+    for (const [key, value] of Object.entries(parsed.conversations)) {
+      const conv = normalizeConversationState(key, value);
+      if (conv) {
+        conversations[conv.conversationId] = conv;
+      }
+    }
+  }
+  return {
+    schemaVersion: 2,
+    lastRename,
+    conversations: pruneConversations(conversations, lastRename?.conversationId),
+    history,
+    candidates: normalizeCandidateSet(parsed.candidates),
+    inventory: normalizeInventory(parsed.inventory)
+  };
+}
+function loadState(overrideDataDir) {
+  const filePath = getStateFilePath(getEffectiveDataDir(overrideDataDir));
+  if (!existsSync2(filePath)) return emptyState();
+  try {
+    const raw = readFileSync(filePath, "utf-8");
+    const parsed = JSON.parse(raw);
+    if (!isPlainObject3(parsed)) {
+      console.error("[chat-renamer] Corrupt state.json root (expected object); backing up.");
+      backupCorruptFile(filePath);
+      return emptyState();
+    }
+    if (parsed.schemaVersion !== 2) {
+      return migrateV1ToV2(parsed);
+    }
+    return normalizeV2State(parsed);
+  } catch (err) {
+    console.error("[chat-renamer] Failed to load state.json; backing up:", err);
+    backupCorruptFile(filePath);
     return emptyState();
   }
 }
-function saveState(state) {
-  mkdirSync(dirname(STATE_PATH), { recursive: true });
-  const tmpPath = `${STATE_PATH}.${process.pid}.tmp`;
-  writeFileSync(tmpPath, JSON.stringify(state, null, 2), "utf-8");
-  renameSync(tmpPath, STATE_PATH);
+var inProcessWriteDepth = 0;
+function withSerializedWrite(fn) {
+  if (inProcessWriteDepth > 0) {
+    throw new Error("Concurrent re-entrant state write is not allowed.");
+  }
+  inProcessWriteDepth += 1;
+  try {
+    return fn();
+  } finally {
+    inProcessWriteDepth -= 1;
+  }
 }
-function recordRename(input) {
-  const state = loadState();
-  const record2 = {
-    conversationId: input.conversationId.trim(),
-    title: input.title.trim(),
-    previousTitle: (input.previousTitle ?? "").trim(),
-    isUndo: Boolean(input.isUndo),
-    updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+function writeState(state, overrideDataDir) {
+  const filePath = getStateFilePath(getEffectiveDataDir(overrideDataDir));
+  atomicWriteJson(filePath, state);
+}
+function recordRename(input, overrideDataDir) {
+  return withSerializedWrite(() => {
+    const conversationId = sanitizeId(input.conversationId);
+    const title = sanitizeTitle(input.title);
+    const state = loadState(overrideDataDir);
+    const existing = state.conversations[conversationId];
+    const previousTitle = input.previousTitle !== void 0 ? sanitizeTitle(input.previousTitle) : existing?.currentTitle ?? "";
+    const hasMetadataFields = input.tags !== void 0 || input.pinned !== void 0 || input.starred !== void 0 || input.archived !== void 0 || input.conversationGroupId !== void 0;
+    if (title === previousTitle && !hasMetadataFields) {
+      return state;
+    }
+    const rawIsUndo = Boolean(input.isUndo);
+    const source = normalizeSource(input.source, rawIsUndo);
+    const isUndo = source === "undo" ? true : source === "redo" ? false : rawIsUndo;
+    const now = (/* @__PURE__ */ new Date()).toISOString();
+    const sanitizedTags = input.tags !== void 0 ? sanitizeTags(input.tags) : void 0;
+    const record2 = {
+      id: randomUUID2(),
+      conversationId,
+      title,
+      previousTitle,
+      isUndo,
+      source,
+      ...sanitizedTags !== void 0 ? { tags: sanitizedTags } : {},
+      updatedAt: now
+    };
+    let undoStack = [...existing?.undoStack ?? []];
+    let redoStack = [...existing?.redoStack ?? []];
+    if (source === "undo") {
+      const popped = undoStack.pop();
+      const redoEntry = popped ?? {
+        id: randomUUID2(),
+        conversationId,
+        title: previousTitle,
+        previousTitle: title,
+        isUndo: false,
+        source: "manual",
+        ...existing?.tags ? { tags: [...existing.tags] } : {},
+        updatedAt: now
+      };
+      if (popped || previousTitle !== title) {
+        redoStack = [...redoStack, redoEntry].slice(-MAX_UNDO_DEPTH);
+      }
+    } else if (source === "redo") {
+      const popped = redoStack.pop();
+      const undoEntry = popped ?? record2;
+      if (popped || title !== previousTitle) {
+        undoStack = [...undoStack, undoEntry].slice(-MAX_UNDO_DEPTH);
+      }
+    } else if (title !== previousTitle) {
+      undoStack = [...undoStack, record2].slice(-MAX_UNDO_DEPTH);
+      redoStack = [];
+    }
+    const conv = {
+      conversationId,
+      currentTitle: title,
+      undoStack,
+      redoStack,
+      lockedByManualEdit: source === "manual" ? true : existing?.lockedByManualEdit ?? false,
+      tags: sanitizedTags !== void 0 ? sanitizedTags : [...existing?.tags ?? []],
+      updatedAt: now
+    };
+    const pinned = input.pinned !== void 0 ? input.pinned : existing?.pinned;
+    if (pinned !== void 0) conv.pinned = pinned;
+    const starred = input.starred !== void 0 ? input.starred : existing?.starred;
+    if (starred !== void 0) conv.starred = starred;
+    const archived = input.archived !== void 0 ? input.archived : existing?.archived;
+    if (archived !== void 0) conv.archived = archived;
+    if (input.conversationGroupId !== void 0) {
+      const cleanedGroup = sanitizeOptionalId(input.conversationGroupId);
+      if (cleanedGroup !== void 0) {
+        conv.conversationGroupId = cleanedGroup;
+      }
+    } else if (existing?.conversationGroupId !== void 0) {
+      conv.conversationGroupId = existing.conversationGroupId;
+    }
+    const nextConversations = pruneConversations(
+      { ...state.conversations, [conversationId]: conv },
+      conversationId
+    );
+    const nextCandidates = state.candidates?.conversationId === conversationId ? null : state.candidates;
+    const nextState = {
+      schemaVersion: 2,
+      lastRename: record2,
+      conversations: nextConversations,
+      history: [record2, ...state.history].slice(0, MAX_HISTORY),
+      candidates: nextCandidates,
+      inventory: state.inventory
+    };
+    writeState(nextState, overrideDataDir);
+    return nextState;
+  });
+}
+function saveCandidates(conversationId, options, overrideDataDir) {
+  return withSerializedWrite(() => {
+    const cleanConvId = sanitizeId(conversationId);
+    if (!Array.isArray(options)) {
+      throw new Error("Candidate options must be an array.");
+    }
+    const cleanOptions = [];
+    for (const opt of options) {
+      if (!isPlainObject3(opt)) continue;
+      const label = sanitizeShortText(opt.label, MAX_CANDIDATE_LABEL_LENGTH);
+      const title = typeof opt.title === "string" ? sanitizeTitle(opt.title) : "";
+      if (!label || !title) continue;
+      const style = sanitizeShortText(opt.style, MAX_STYLE_LABEL_LENGTH);
+      cleanOptions.push(style ? { label, title, style } : { label, title });
+      if (cleanOptions.length >= MAX_CANDIDATES) break;
+    }
+    if (cleanOptions.length === 0) {
+      throw new Error("At least one valid title candidate is required.");
+    }
+    const state = loadState(overrideDataDir);
+    const nextState = {
+      ...state,
+      candidates: {
+        conversationId: cleanConvId,
+        options: cleanOptions,
+        createdAt: (/* @__PURE__ */ new Date()).toISOString()
+      }
+    };
+    writeState(nextState, overrideDataDir);
+    return nextState;
+  });
+}
+function syncInventory(conversations, overrideDataDir) {
+  return withSerializedWrite(() => {
+    if (!Array.isArray(conversations)) {
+      throw new Error("Inventory conversations must be an array.");
+    }
+    const state = loadState(overrideDataDir);
+    const nextConversations = {
+      ...state.conversations
+    };
+    const items = [];
+    for (const rawItem of conversations.slice(0, MAX_INVENTORY_ITEMS)) {
+      const normalized = normalizeInventoryItem(rawItem);
+      if (!normalized) continue;
+      items.push(normalized);
+      const tracked = nextConversations[normalized.conversationId];
+      if (tracked) {
+        const updated = { ...tracked };
+        if (rawItem.pinned !== void 0) updated.pinned = normalized.pinned;
+        if (rawItem.starred !== void 0) updated.starred = normalized.starred;
+        if (rawItem.archived !== void 0) updated.archived = normalized.archived;
+        if (Array.isArray(rawItem.tags)) {
+          updated.tags = normalized.tags;
+        }
+        if (rawItem.conversationGroupId !== void 0) {
+          if (normalized.conversationGroupId !== void 0) {
+            updated.conversationGroupId = normalized.conversationGroupId;
+          } else {
+            delete updated.conversationGroupId;
+          }
+        }
+        nextConversations[normalized.conversationId] = updated;
+      }
+    }
+    const inventory = {
+      syncedAt: (/* @__PURE__ */ new Date()).toISOString(),
+      totalCount: items.length,
+      untitledCount: items.filter((item) => isUntitledTitle(item.title)).length,
+      conversations: items
+    };
+    const nextState = {
+      ...state,
+      conversations: nextConversations,
+      inventory
+    };
+    writeState(nextState, overrideDataDir);
+    return nextState;
+  });
+}
+function setConversationLock(conversationId, locked, overrideDataDir) {
+  return withSerializedWrite(() => {
+    const cleanConvId = sanitizeId(conversationId);
+    const state = loadState(overrideDataDir);
+    const existing = state.conversations[cleanConvId];
+    const now = (/* @__PURE__ */ new Date()).toISOString();
+    const updated = existing ? { ...existing, lockedByManualEdit: Boolean(locked), updatedAt: now } : {
+      conversationId: cleanConvId,
+      currentTitle: "",
+      undoStack: [],
+      redoStack: [],
+      lockedByManualEdit: Boolean(locked),
+      tags: [],
+      updatedAt: now
+    };
+    const nextState = {
+      ...state,
+      conversations: pruneConversations(
+        { ...state.conversations, [cleanConvId]: updated },
+        cleanConvId
+      )
+    };
+    writeState(nextState, overrideDataDir);
+    return nextState;
+  });
+}
+function deleteHistoryEntry(id, overrideDataDir) {
+  return withSerializedWrite(() => {
+    const cleanId = sanitizeId(id);
+    const state = loadState(overrideDataDir);
+    const nextHistory = state.history.filter((entry) => entry.id !== cleanId);
+    const nextLastRename = state.lastRename?.id === cleanId ? nextHistory[0] ?? null : state.lastRename;
+    const nextState = {
+      ...state,
+      history: nextHistory,
+      lastRename: nextLastRename
+    };
+    writeState(nextState, overrideDataDir);
+    return nextState;
+  });
+}
+function clearHistory(conversationId, overrideDataDir) {
+  return withSerializedWrite(() => {
+    const state = loadState(overrideDataDir);
+    const trimmed = typeof conversationId === "string" ? conversationId.trim() : "";
+    let nextHistory;
+    let nextLastRename;
+    if (trimmed.length > 0) {
+      const cleanConvId = sanitizeId(trimmed);
+      nextHistory = state.history.filter((entry) => entry.conversationId !== cleanConvId);
+      nextLastRename = state.lastRename?.conversationId === cleanConvId ? nextHistory[0] ?? null : state.lastRename;
+    } else {
+      nextHistory = [];
+      nextLastRename = null;
+    }
+    const nextState = {
+      ...state,
+      history: nextHistory,
+      lastRename: nextLastRename
+    };
+    writeState(nextState, overrideDataDir);
+    return nextState;
+  });
+}
+function clampInt(value, min, max, fallback) {
+  if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(value)));
+}
+function mergeConfig(base, patch) {
+  const next = {
+    schemaVersion: 1,
+    autoRename: { ...base.autoRename },
+    style: { ...base.style },
+    autoTag: {
+      enabled: base.autoTag.enabled,
+      taxonomy: [...base.autoTag.taxonomy]
+    },
+    ui: { ...base.ui }
   };
-  const nextState = {
-    lastRename: record2,
-    history: [record2, ...state.history].slice(0, MAX_HISTORY)
+  if (!isPlainObject3(patch)) return next;
+  if (isPlainObject3(patch.autoRename)) {
+    const ar = patch.autoRename;
+    if (typeof ar.enabled === "boolean") next.autoRename.enabled = ar.enabled;
+    if (typeof ar.mode === "string" && VALID_AUTO_RENAME_MODES.has(ar.mode)) {
+      next.autoRename.mode = ar.mode;
+    }
+    if (ar.cadence !== void 0) {
+      next.autoRename.cadence = clampInt(ar.cadence, 1, 50, next.autoRename.cadence);
+    }
+    if (ar.minSubstantiveLen !== void 0) {
+      next.autoRename.minSubstantiveLen = clampInt(
+        ar.minSubstantiveLen,
+        0,
+        500,
+        next.autoRename.minSubstantiveLen
+      );
+    }
+    if (typeof ar.respectManualTitle === "boolean") {
+      next.autoRename.respectManualTitle = ar.respectManualTitle;
+    }
+  }
+  if (isPlainObject3(patch.style)) {
+    const st = patch.style;
+    if (typeof st.preset === "string" && VALID_STYLE_PRESETS.has(st.preset)) {
+      next.style.preset = st.preset;
+    }
+    if (typeof st.language === "string" && VALID_LANGUAGES.has(st.language)) {
+      next.style.language = st.language;
+    }
+    if (st.maxWords !== void 0) {
+      next.style.maxWords = clampInt(st.maxWords, 2, 15, next.style.maxWords);
+    }
+    if (typeof st.customTemplate === "string") {
+      next.style.customTemplate = st.customTemplate.replace(LINE_BREAK_OR_TAB_RE, " ").replace(CONTROL_CHARS_RE, "").replace(BIDI_OVERRIDE_RE, "").trim().slice(0, MAX_CUSTOM_TEMPLATE_LENGTH);
+    }
+    if (typeof st.stickyHint === "boolean") {
+      next.style.stickyHint = st.stickyHint;
+    }
+  }
+  if (isPlainObject3(patch.autoTag)) {
+    const at = patch.autoTag;
+    if (typeof at.enabled === "boolean") {
+      next.autoTag.enabled = at.enabled;
+    }
+    if (Array.isArray(at.taxonomy)) {
+      next.autoTag.taxonomy = sanitizeTags(at.taxonomy);
+    }
+  }
+  if (isPlainObject3(patch.ui)) {
+    const ui = patch.ui;
+    if (typeof ui.locale === "string" && VALID_UI_LOCALES.has(ui.locale)) {
+      next.ui.locale = ui.locale;
+    }
+  }
+  return next;
+}
+function loadGlobalConfig(overrideDataDir) {
+  const configPath = getConfigFilePath(getEffectiveDataDir(overrideDataDir));
+  if (!existsSync2(configPath)) return cloneDefaultConfig();
+  try {
+    const raw = readFileSync(configPath, "utf-8");
+    const parsed = JSON.parse(raw);
+    if (!isPlainObject3(parsed)) {
+      console.error("[chat-renamer] Corrupt config.json root (expected object); backing up.");
+      backupCorruptFile(configPath);
+      return cloneDefaultConfig();
+    }
+    return mergeConfig(cloneDefaultConfig(), parsed);
+  } catch (err) {
+    console.error("[chat-renamer] Failed to load config.json; backing up:", err);
+    backupCorruptFile(configPath);
+    return cloneDefaultConfig();
+  }
+}
+function loadWorkspaceOverride(cwd) {
+  const overridePath = join2(cwd, ".agents", "chat-renamer.json");
+  if (!existsSync2(overridePath)) return null;
+  try {
+    if (!statSync(overridePath).isFile()) return null;
+    const raw = readFileSync(overridePath, "utf-8");
+    const parsed = JSON.parse(raw);
+    if (!isPlainObject3(parsed)) {
+      console.error("[chat-renamer] Ignoring invalid workspace config override (not an object).");
+      return null;
+    }
+    return parsed;
+  } catch (err) {
+    console.error("[chat-renamer] Ignoring invalid workspace config override:", err);
+    return null;
+  }
+}
+function loadConfig(overrideDataDir, cwd = process.cwd()) {
+  const globalConfig2 = loadGlobalConfig(overrideDataDir);
+  const workspaceOverride = loadWorkspaceOverride(cwd);
+  if (!workspaceOverride) {
+    return { config: globalConfig2, workspaceConfigActive: false };
+  }
+  return {
+    config: mergeConfig(globalConfig2, workspaceOverride),
+    workspaceConfigActive: true
   };
-  saveState(nextState);
-  return nextState;
+}
+function saveConfig(patch, overrideDataDir, cwd = process.cwd()) {
+  return withSerializedWrite(() => {
+    const configPath = getConfigFilePath(getEffectiveDataDir(overrideDataDir));
+    const currentGlobal = loadGlobalConfig(overrideDataDir);
+    const nextGlobal = mergeConfig(currentGlobal, patch);
+    atomicWriteJson(configPath, nextGlobal);
+    const workspaceOverride = loadWorkspaceOverride(cwd);
+    if (!workspaceOverride) {
+      return { config: nextGlobal, workspaceConfigActive: false };
+    }
+    return {
+      config: mergeConfig(nextGlobal, workspaceOverride),
+      workspaceConfigActive: true
+    };
+  });
+}
+function readHookState(overrideDataDir) {
+  const hookStatePath = getHookStateFilePath(getEffectiveDataDir(overrideDataDir));
+  if (!existsSync2(hookStatePath)) return null;
+  try {
+    const raw = readFileSync(hookStatePath, "utf-8");
+    const parsed = JSON.parse(raw);
+    if (!isPlainObject3(parsed) || parsed.schemaVersion !== 2) {
+      return null;
+    }
+    const lastActiveConversationId = typeof parsed.lastActiveConversationId === "string" ? sanitizeOptionalId(parsed.lastActiveConversationId) ?? null : null;
+    const entries = {};
+    if (isPlainObject3(parsed.entries)) {
+      for (const [key, val] of Object.entries(parsed.entries)) {
+        if (!isPlainObject3(val)) continue;
+        const entryId = sanitizeOptionalId(key);
+        if (!entryId) continue;
+        entries[entryId] = {
+          hasRenamed: Boolean(val.hasRenamed),
+          substantiveSinceRename: typeof val.substantiveSinceRename === "number" && Number.isFinite(val.substantiveSinceRename) ? Math.max(0, Math.round(val.substantiveSinceRename)) : 0,
+          lastPromptHash: typeof val.lastPromptHash === "string" ? val.lastPromptHash : "",
+          updatedAt: typeof val.updatedAt === "string" ? val.updatedAt : ""
+        };
+      }
+    }
+    return {
+      schemaVersion: 2,
+      lastActiveConversationId,
+      entries
+    };
+  } catch {
+    return null;
+  }
+}
+function buildAppViewSnapshot(view, version2, explicitConversationId, overrideDataDir, cwd = process.cwd()) {
+  const state = loadState(overrideDataDir);
+  const { config: config2, workspaceConfigActive } = loadConfig(overrideDataDir, cwd);
+  const hookState = readHookState(overrideDataDir);
+  const explicitId = sanitizeOptionalId(explicitConversationId);
+  const activeConversationId = explicitId ?? hookState?.lastActiveConversationId ?? state.lastRename?.conversationId ?? null;
+  const activeConversation = activeConversationId ? state.conversations[activeConversationId] ?? null : null;
+  return {
+    version: version2,
+    view,
+    state,
+    config: config2,
+    workspaceConfigActive,
+    activeConversationId,
+    activeConversation
+  };
 }
 
 // src/server.ts
+var PLUGIN_VERSION = "2.0.0".trim().length > 0 ? "2.0.0" : "2.0.0";
 var __dirname = dirname2(fileURLToPath(import.meta.url));
 var APP_URI = "ui://chat-renamer/app.html";
-var APP_HTML_PATH = resolve(__dirname, "app.html");
+var APP_HTML_PATH = resolve2(__dirname, "app.html");
+var MAX_APP_HTML_BYTES = 10 * 1024 * 1024;
+function isReadableHtmlFile(filePath) {
+  try {
+    if (!existsSync3(filePath)) return false;
+    const stats = statSync2(filePath);
+    return stats.isFile() && stats.size > 0 && stats.size < MAX_APP_HTML_BYTES;
+  } catch {
+    return false;
+  }
+}
 function readAppHtml() {
-  const overridePath = (process.env.CHAT_RENAMER_APP_HTML || "").trim();
-  const target = overridePath && existsSync2(overridePath) ? overridePath : APP_HTML_PATH;
-  if (!existsSync2(target)) {
-    throw new Error(`UI bundle not found at ${target}. Run "npm run build" in the plugin directory.`);
+  const overridePath = (process.env.CHAT_RENAMER_APP_HTML ?? "").trim();
+  const useOverride = overridePath.length > 0 && overridePath.toLowerCase().endsWith(".html") && isReadableHtmlFile(overridePath);
+  const target = useOverride ? overridePath : APP_HTML_PATH;
+  if (!isReadableHtmlFile(target)) {
+    throw new Error('UI bundle is missing or invalid. Run "npm run build" in the plugin directory.');
   }
   return readFileSync2(target, "utf-8");
 }
+function sanitizeErrorMessage(err) {
+  const raw = err instanceof Error ? err.message : String(err);
+  const cleaned = raw.replace(/[A-Za-z]:[\\/][^\s"'`,;)]*/g, "[path]").replace(/(^|[\s"'`(])\/(?:[^\s/"'`,;)]+\/)+[^\s/"'`,;)]*/g, "$1[path]").trim();
+  return cleaned || "Unexpected error.";
+}
+function toErrorResult(err) {
+  return {
+    isError: true,
+    content: [{ type: "text", text: sanitizeErrorMessage(err) }]
+  };
+}
 var server = new McpServer({
   name: "chat-renamer",
-  version: "1.0.0"
+  version: PLUGIN_VERSION
 });
 N3(
   server,
   "Rename Chat UI",
   APP_URI,
   {
-    description: "Compact side-panel UI for renaming the current Antigravity conversation with AI.",
+    description: "Interactive UI for AI conversation renaming, organization, settings, and chat hygiene.",
     _meta: {
       ui: {
         prefersBorder: false
@@ -28996,25 +29934,64 @@ K3(
   {
     title: "Rename Chat",
     description: "Open the Rename Chat side panel for the current conversation.",
+    annotations: { readOnlyHint: true },
     inputSchema: {
-      note: external_exports.string().optional().describe("Optional note or hint context.")
+      note: external_exports.string().max(500).optional().describe("Optional note or hint context."),
+      conversationId: external_exports.string().max(128).optional().describe("Optional explicit conversation ID to display.")
     },
     _meta: {
       ui: {
         resourceUri: APP_URI
       },
       "com.google.antigravity/ui": {
-        entrypoints: [{ type: "aux_pane", title: "Rename Chat" }]
+        entrypoints: [{ type: "aux_pane", title: "Rename Chat", hideFloatingComposer: true }]
+      }
+    }
+  },
+  async ({ conversationId }) => {
+    try {
+      const snapshot = buildAppViewSnapshot("aux_pane", PLUGIN_VERSION, conversationId);
+      const lastTitle = snapshot.activeConversation?.currentTitle || snapshot.state.lastRename?.title;
+      const text = lastTitle ? `Rename Chat ready. Current title: "${lastTitle}".` : "Rename Chat side panel ready. Use the controls or /rename-ai to rename the current chat.";
+      return {
+        content: [{ type: "text", text }],
+        structuredContent: { ...snapshot }
+      };
+    } catch (err) {
+      return toErrorResult(err);
+    }
+  }
+);
+K3(
+  server,
+  "open_chat_hygiene",
+  {
+    title: "Chat Hygiene",
+    description: "Open the global Chat Hygiene view for inventory cleanup and batch organization.",
+    annotations: { readOnlyHint: true },
+    inputSchema: {},
+    _meta: {
+      ui: {
+        resourceUri: APP_URI
+      },
+      "com.google.antigravity/ui": {
+        entrypoints: [{ type: "global", title: "Chat Hygiene" }]
       }
     }
   },
   async () => {
-    const state = loadState();
-    const text = state.lastRename ? `Rename Chat ready. Last renamed: \xAB${state.lastRename.title || "(auto)"}\xBB.` : "Rename Chat side panel ready. Use the button or /rename-ai to rename the current chat.";
-    return {
-      content: [{ type: "text", text }],
-      structuredContent: { ...state }
-    };
+    try {
+      const snapshot = buildAppViewSnapshot("global", PLUGIN_VERSION);
+      const total = snapshot.state.inventory?.totalCount ?? 0;
+      const untitled = snapshot.state.inventory?.untitledCount ?? 0;
+      const text = snapshot.state.inventory ? `Chat Hygiene ready. Synced conversations: ${total} (${untitled} untitled).` : "Chat Hygiene ready. Sync inventory or run /tidy-chats to inspect conversations.";
+      return {
+        content: [{ type: "text", text }],
+        structuredContent: { ...snapshot }
+      };
+    } catch (err) {
+      return toErrorResult(err);
+    }
   }
 );
 K3(
@@ -29022,12 +29999,19 @@ K3(
   "record_rename_state",
   {
     title: "Record Rename State",
-    description: "Record the latest conversation rename result so the Rename Chat side panel stays in sync and enables Undo.",
+    description: "Record a conversation rename or organization update so the UI stays in sync with per-chat Undo/Redo.",
+    annotations: { idempotentHint: false },
     inputSchema: {
-      conversationId: external_exports.string().min(1).describe("Conversation ID that was renamed."),
-      title: external_exports.string().max(120).describe("New title applied (empty string restores auto summary)."),
-      previousTitle: external_exports.string().max(120).optional().describe("Previous title before rename."),
-      isUndo: external_exports.boolean().optional().describe("True if this update restored a previous title.")
+      conversationId: external_exports.string().trim().min(1).max(128),
+      title: external_exports.string().max(120),
+      previousTitle: external_exports.string().max(120).optional(),
+      isUndo: external_exports.boolean().optional(),
+      source: external_exports.enum(["auto", "manual", "undo", "redo", "pick", "batch", "organize"]).optional(),
+      tags: external_exports.array(external_exports.string().max(40)).max(20).optional(),
+      pinned: external_exports.boolean().optional(),
+      starred: external_exports.boolean().optional(),
+      archived: external_exports.boolean().optional(),
+      conversationGroupId: external_exports.string().max(128).optional()
     },
     _meta: {
       ui: {
@@ -29035,12 +30019,99 @@ K3(
       }
     }
   },
-  async ({ conversationId, title, previousTitle, isUndo }) => {
-    const state = recordRename({ conversationId, title, previousTitle, isUndo });
-    return {
-      content: [{ type: "text", text: `Recorded rename state: \xAB${title || "(auto)"}\xBB.` }],
-      structuredContent: { ...state }
-    };
+  async (input) => {
+    try {
+      const state = recordRename(input);
+      return {
+        content: [{ type: "text", text: `Recorded rename state: "${input.title || "(auto)"}".` }],
+        structuredContent: { ...state }
+      };
+    } catch (err) {
+      return toErrorResult(err);
+    }
+  }
+);
+K3(
+  server,
+  "record_candidates",
+  {
+    title: "Record Title Candidates",
+    description: "Store candidate titles for interactive picking in the Rename Chat UI.",
+    annotations: { idempotentHint: true },
+    inputSchema: {
+      conversationId: external_exports.string().trim().min(1).max(128),
+      options: external_exports.array(
+        external_exports.object({
+          label: external_exports.string().trim().min(1).max(40),
+          title: external_exports.string().trim().min(1).max(120),
+          style: external_exports.string().max(40).optional()
+        })
+      ).min(1).max(6)
+    },
+    _meta: {
+      ui: {
+        visibility: ["model", "app"]
+      }
+    }
+  },
+  async ({ conversationId, options }) => {
+    try {
+      const state = saveCandidates(conversationId, options);
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Recorded ${state.candidates?.options.length ?? 0} title candidates.`
+          }
+        ],
+        structuredContent: { ...state }
+      };
+    } catch (err) {
+      return toErrorResult(err);
+    }
+  }
+);
+K3(
+  server,
+  "sync_inventory",
+  {
+    title: "Sync Conversation Inventory",
+    description: "Persist a snapshot of workspace conversations for the Chat Hygiene view.",
+    annotations: { idempotentHint: true },
+    inputSchema: {
+      conversations: external_exports.array(
+        external_exports.object({
+          conversationId: external_exports.string().trim().min(1).max(128),
+          title: external_exports.string().max(200).optional(),
+          summary: external_exports.string().max(300).optional(),
+          tags: external_exports.array(external_exports.string().max(40)).max(20).optional(),
+          pinned: external_exports.boolean().optional(),
+          starred: external_exports.boolean().optional(),
+          archived: external_exports.boolean().optional(),
+          conversationGroupId: external_exports.string().max(128).optional(),
+          runState: external_exports.string().max(40).optional(),
+          updateTime: external_exports.string().max(64).optional()
+        })
+      ).max(500)
+    },
+    _meta: {
+      ui: {
+        visibility: ["model", "app"]
+      }
+    }
+  },
+  async ({ conversations }) => {
+    try {
+      const state = syncInventory(conversations);
+      const count = state.inventory?.totalCount ?? 0;
+      const untitled = state.inventory?.untitledCount ?? 0;
+      return {
+        content: [{ type: "text", text: `Synced ${count} conversations (${untitled} untitled).` }],
+        structuredContent: { ...state }
+      };
+    } catch (err) {
+      return toErrorResult(err);
+    }
   }
 );
 K3(
@@ -29048,7 +30119,38 @@ K3(
   "get_rename_state",
   {
     title: "Get Rename State",
-    description: "Return the latest rename record and recent history for the Rename Chat UI.",
+    description: "Return the full UI snapshot including state, config, and active conversation.",
+    annotations: { readOnlyHint: true },
+    inputSchema: {
+      view: external_exports.enum(["aux_pane", "global"]).optional(),
+      conversationId: external_exports.string().max(128).optional()
+    },
+    _meta: {
+      ui: {
+        visibility: ["app"]
+      }
+    }
+  },
+  async ({ view, conversationId }) => {
+    try {
+      const snapshot = buildAppViewSnapshot(view ?? "aux_pane", PLUGIN_VERSION, conversationId);
+      const label = snapshot.activeConversation?.currentTitle || snapshot.state.lastRename?.title;
+      return {
+        content: [{ type: "text", text: label ? `"${label}"` : "(none)" }],
+        structuredContent: { ...snapshot }
+      };
+    } catch (err) {
+      return toErrorResult(err);
+    }
+  }
+);
+K3(
+  server,
+  "get_config",
+  {
+    title: "Get Config",
+    description: "Return the effective plugin configuration and workspace override status.",
+    annotations: { readOnlyHint: true },
     inputSchema: {},
     _meta: {
       ui: {
@@ -29057,13 +30159,183 @@ K3(
     }
   },
   async () => {
-    const state = loadState();
-    return {
-      content: [{ type: "text", text: state.lastRename ? state.lastRename.title : "(none)" }],
-      structuredContent: { ...state }
-    };
+    try {
+      const result = loadConfig();
+      return {
+        content: [
+          {
+            type: "text",
+            text: result.workspaceConfigActive ? "Loaded config (workspace override active)." : "Loaded config."
+          }
+        ],
+        structuredContent: { ...result }
+      };
+    } catch (err) {
+      return toErrorResult(err);
+    }
   }
 );
+K3(
+  server,
+  "save_config",
+  {
+    title: "Save Config",
+    description: "Persist updates to global plugin settings and return effective config.",
+    annotations: { idempotentHint: true },
+    inputSchema: {
+      autoRename: external_exports.object({
+        enabled: external_exports.boolean().optional(),
+        mode: external_exports.enum(["first_turn_only", "topic_pivot", "periodic"]).optional(),
+        cadence: external_exports.number().int().min(1).max(50).optional(),
+        minSubstantiveLen: external_exports.number().int().min(0).max(500).optional(),
+        respectManualTitle: external_exports.boolean().optional()
+      }).optional(),
+      style: external_exports.object({
+        preset: external_exports.enum(["concise", "conventional", "emoji", "ticket", "custom"]).optional(),
+        language: external_exports.enum(["auto", "en", "ru", "de", "fr", "es", "zh", "ja"]).optional(),
+        maxWords: external_exports.number().int().min(2).max(15).optional(),
+        customTemplate: external_exports.string().max(200).optional(),
+        stickyHint: external_exports.boolean().optional()
+      }).optional(),
+      autoTag: external_exports.object({
+        enabled: external_exports.boolean().optional(),
+        taxonomy: external_exports.array(external_exports.string().max(40)).max(20).optional()
+      }).optional(),
+      ui: external_exports.object({
+        locale: external_exports.enum(["auto", "en", "ru"]).optional()
+      }).optional()
+    },
+    _meta: {
+      ui: {
+        visibility: ["app"]
+      }
+    }
+  },
+  async ({ autoRename, style, autoTag, ui }) => {
+    try {
+      const result = saveConfig({ autoRename, style, autoTag, ui });
+      return {
+        content: [{ type: "text", text: "Saved config." }],
+        structuredContent: { ...result }
+      };
+    } catch (err) {
+      return toErrorResult(err);
+    }
+  }
+);
+K3(
+  server,
+  "set_conversation_lock",
+  {
+    title: "Set Conversation Lock",
+    description: "Lock or unlock a conversation against automatic renaming.",
+    annotations: { idempotentHint: true },
+    inputSchema: {
+      conversationId: external_exports.string().trim().min(1).max(128),
+      locked: external_exports.boolean()
+    },
+    _meta: {
+      ui: {
+        visibility: ["app"]
+      }
+    }
+  },
+  async ({ conversationId, locked }) => {
+    try {
+      const state = setConversationLock(conversationId, locked);
+      return {
+        content: [
+          {
+            type: "text",
+            text: locked ? `Locked conversation "${conversationId}" against auto-rename.` : `Unlocked conversation "${conversationId}" for auto-rename.`
+          }
+        ],
+        structuredContent: { ...state }
+      };
+    } catch (err) {
+      return toErrorResult(err);
+    }
+  }
+);
+K3(
+  server,
+  "delete_history_entry",
+  {
+    title: "Delete History Entry",
+    description: "Remove a single record from rename history by ID.",
+    annotations: { destructiveHint: true },
+    inputSchema: {
+      id: external_exports.string().trim().min(1).max(128)
+    },
+    _meta: {
+      ui: {
+        visibility: ["app"]
+      }
+    }
+  },
+  async ({ id }) => {
+    try {
+      const state = deleteHistoryEntry(id);
+      return {
+        content: [{ type: "text", text: `Deleted history entry "${id}".` }],
+        structuredContent: { ...state }
+      };
+    } catch (err) {
+      return toErrorResult(err);
+    }
+  }
+);
+K3(
+  server,
+  "clear_history",
+  {
+    title: "Clear History",
+    description: "Clear rename history globally or for a specific conversation.",
+    annotations: { destructiveHint: true },
+    inputSchema: {
+      conversationId: external_exports.string().max(128).optional()
+    },
+    _meta: {
+      ui: {
+        visibility: ["app"]
+      }
+    }
+  },
+  async ({ conversationId }) => {
+    try {
+      const state = clearHistory(conversationId);
+      const text = conversationId && conversationId.trim().length > 0 ? `Cleared history for conversation "${conversationId.trim()}".` : "Cleared all rename history.";
+      return {
+        content: [{ type: "text", text }],
+        structuredContent: { ...state }
+      };
+    } catch (err) {
+      return toErrorResult(err);
+    }
+  }
+);
+var shuttingDown = false;
+async function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.error(`[chat-renamer] Received ${signal}, shutting down MCP server.`);
+  try {
+    await server.close();
+  } catch (err) {
+    console.error("[chat-renamer] Error during shutdown:", err);
+  }
+  process.exit(0);
+}
+process.on("SIGINT", () => {
+  void shutdown("SIGINT");
+});
+process.on("SIGTERM", () => {
+  void shutdown("SIGTERM");
+});
 var transport = new StdioServerTransport();
-await server.connect(transport);
-console.error("[chat-renamer] MCP server connected via stdio.");
+server.connect(transport).then(() => {
+  console.error(`[chat-renamer] MCP server v${PLUGIN_VERSION} connected via stdio.`);
+}).catch((err) => {
+  console.error("[chat-renamer] Failed to start MCP server:", err);
+  process.exit(1);
+});

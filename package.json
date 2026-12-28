@@ -1,12 +1,27 @@
 {
   "name": "chat-renamer-plugin",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Antigravity MCP App plugin to rename conversations with AI via local agy CLI.",
+  "description": "Antigravity MCP App plugin for AI chat renaming, organization, and conversation hygiene.",
+  "license": "MIT",
+  "author": {
+    "name": "Kirill Vnukov",
+    "url": "https://github.com/Vnuchoke"
+  },
+  "homepage": "https://github.com/Vnuchoke/antigravity-chat-renamer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vnuchoke/antigravity-chat-renamer.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests",
+    "check:scripts": "node --check hooks/auto-rename.mjs scripts/build.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "^1.0.1",

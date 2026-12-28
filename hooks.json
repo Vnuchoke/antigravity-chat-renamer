@@ -4,7 +4,7 @@
       {
         "type": "command",
         "command": "node hooks/auto-rename.mjs",
-        "timeout": 10
+        "timeout": 5
       }
     ]
   }

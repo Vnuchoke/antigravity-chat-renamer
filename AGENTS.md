@@ -14,9 +14,17 @@ live under `rules/`).
 - After editing anything under `src/` or `scripts/build.mjs`:
   ```bash
   npm run typecheck
+  npm run check:scripts
   npm run build
+  npm test
   ```
-- Always commit the regenerated `dist/server.mjs` and `dist/app.html` bundles.
+- Edits solely under `hooks/`, `skills/`, `rules/`, or docs do **not** require
+  rebuilding `dist/` (still run `npm run check:scripts` and `npm test` after
+  editing `hooks/auto-rename.mjs`).
+- Always commit all 3 regenerated `dist/` bundles:
+  - `dist/server.mjs`
+  - `dist/conv-cli.mjs`
+  - `dist/app.html`
   Prebuilt `dist/` artifacts are tracked so the plugin works immediately after
   `git clone`, ZIP extraction, or `agy plugin install`.
 - Validate the plugin manifest and components before committing:

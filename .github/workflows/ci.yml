@@ -5,18 +5,36 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ['20', '22']
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: npm
+          node-version: ${{ matrix.node }}
+          cache: 'npm'
 
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run check:scripts
       - run: npm run build
-      - run: test -f dist/server.mjs && test -f dist/app.html
+      - run: npm test
+
+      - name: Verify version parity (package.json == plugin.json)
+        run: node -e "const fs = require('node:fs'); const pkg = JSON.parse(fs.readFileSync('package.json','utf8')).version; const plg = JSON.parse(fs.readFileSync('plugin.json','utf8')).version; if (pkg !== plg) { console.error('Version mismatch:', pkg, '!==', plg); process.exit(1); } console.log('Version parity OK:', pkg);"
+
+      - name: Verify dist bundles exist
+        run: node -e "const fs = require('node:fs'); for (const f of ['dist/server.mjs','dist/conv-cli.mjs','dist/app.html']) { if (!fs.existsSync(f)) { console.error('Missing bundle:', f); process.exit(1); } } console.log('All dist bundles present.');"
+
+      - name: Verify committed dist/ is up to date
+        run: git diff --exit-code dist/

@@ -6,7 +6,7 @@
         "${PLUGIN_ROOT}/dist/server.mjs",
         "--data-dir=${PLUGIN_DATA}"
       ],
-      "timeoutSeconds": 180
+      "timeoutSeconds": 60
     }
   }
 }

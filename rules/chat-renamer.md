@@ -1,5 +1,5 @@
 ---
-trigger: model_decision
+trigger: always_on
 description: "Use rename-ai or tidy-chats when the user sends /rename-ai (including --set-exact, --undo, --pick, --organize, or silent hook prompts), sends /tidy-chats, or asks to rename/organize Antigravity conversations. Do not trigger for renaming files, folders, branches, or code symbols."
 ---
 

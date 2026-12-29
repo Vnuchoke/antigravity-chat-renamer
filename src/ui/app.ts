@@ -1408,7 +1408,7 @@ function renderHistorySection(opts: { scopeConvId?: string | null; defaultOpen?:
   return details;
 }
 
-function renderSettingsForm(): HTMLElement {
+function renderSettingsForm(opts: { showWorkspaceBanner?: boolean } = {}): HTMLElement {
   const s = t();
   const d = state.settingsDraft;
 
@@ -1599,7 +1599,7 @@ function renderSettingsForm(): HTMLElement {
     : false;
 
   return el('div', { class: 'settings-grid' }, [
-    state.workspaceConfigActive
+    opts.showWorkspaceBanner !== false && state.workspaceConfigActive
       ? el('div', { class: 'banner banner-info', text: s.workspaceOverrideBadge })
       : false,
     makeToggle(
@@ -1953,7 +1953,7 @@ function renderAuxPane(): HTMLElement[] {
           ? el('span', { class: 'badge badge-info', text: s.workspaceOverrideBadge })
           : false,
       ]),
-      renderSettingsForm(),
+      renderSettingsForm({ showWorkspaceBanner: false }),
     ]);
     nodes.push(settingsCard);
   }
@@ -2110,7 +2110,7 @@ function renderGlobalHub(): HTMLElement[] {
           ? el('span', { class: 'badge badge-info', text: s.workspaceOverrideBadge })
           : false,
       ]),
-      renderSettingsForm(),
+      renderSettingsForm({ showWorkspaceBanner: false }),
     ]),
   ]);
 
@@ -2337,6 +2337,9 @@ async function initConnection(): Promise<void> {
     state.connecting = false;
     state.canServerTools = Boolean(caps?.serverTools);
     state.canMessage = Boolean(caps?.message);
+    if (!state.canMessage) {
+      state.view = 'global';
+    }
     state.canUpdateContext = Boolean(caps?.updateModelContext);
     applyThemeAndLocale();
 

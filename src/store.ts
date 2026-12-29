@@ -607,6 +607,10 @@ export function recordRename(
       input.conversationGroupId !== undefined;
 
     if (title === previousTitle && !hasMetadataFields) {
+      if (state.candidates && state.candidates.conversationId === conversationId) {
+        state.candidates = null;
+        writeState(state, overrideDataDir);
+      }
       return state;
     }
 

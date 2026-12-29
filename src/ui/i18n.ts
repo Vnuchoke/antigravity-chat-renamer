@@ -352,7 +352,7 @@ const ru: MessageMap = {
   intro:
     'Переименует текущий открытый чат по его содержанию — коротко и по сути, без отдельного API-ключа.',
   hintLabel: 'Подсказка или стиль переименования',
-  hintPlaceholder: 'Подсказка / стиль (напр. «про баг авторизации»)',
+  hintPlaceholder: 'Подсказка / стиль (напр. «баг auth»)',
   clearHintAria: 'Очистить подсказку',
   quickStyleLabel: 'Стили',
   chipShort: 'Коротко',
@@ -361,7 +361,7 @@ const ru: MessageMap = {
   chipEn: 'EN',
   chipRu: 'RU',
   chipTicket: 'Тикет',
-  renameBtn: 'Rename with AI',
+  renameBtn: 'Переименовать с ИИ',
   renamingBtn: 'Обновляю название…',
   pickBtn: '3 варианта',
   pickTitle: 'Сгенерировать 3 варианта названия на выбор (/rename-ai --pick)',

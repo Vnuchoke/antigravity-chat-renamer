@@ -2,7 +2,7 @@
   "name": "chat-renamer",
   "displayName": "Chat Renamer",
   "description": "Rename, organize, and maintain clean Antigravity conversations with AI — side panel, global hygiene hub, auto-rename hook, and slash commands with no extra API key required.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": {
     "name": "Kirill Vnukov",
     "url": "https://github.com/Vnuchoke"

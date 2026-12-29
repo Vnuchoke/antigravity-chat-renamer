@@ -29449,6 +29449,10 @@ function recordRename(input, overrideDataDir) {
     const previousTitle = input.previousTitle !== void 0 ? sanitizeTitle(input.previousTitle) : existing?.currentTitle ?? "";
     const hasMetadataFields = input.tags !== void 0 || input.pinned !== void 0 || input.starred !== void 0 || input.archived !== void 0 || input.conversationGroupId !== void 0;
     if (title === previousTitle && !hasMetadataFields) {
+      if (state.candidates && state.candidates.conversationId === conversationId) {
+        state.candidates = null;
+        writeState(state, overrideDataDir);
+      }
       return state;
     }
     const rawIsUndo = Boolean(input.isUndo);
@@ -29863,7 +29867,7 @@ function buildAppViewSnapshot(view, version2, explicitConversationId, overrideDa
 }
 
 // src/server.ts
-var PLUGIN_VERSION = "2.0.0".trim().length > 0 ? "2.0.0" : "2.0.0";
+var PLUGIN_VERSION = "2.0.1".trim().length > 0 ? "2.0.1" : "2.0.0";
 var __dirname = dirname2(fileURLToPath(import.meta.url));
 var APP_URI = "ui://chat-renamer/app.html";
 var APP_HTML_PATH = resolve2(__dirname, "app.html");

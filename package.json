@@ -1,6 +1,6 @@
 {
   "name": "chat-renamer-plugin",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "type": "module",
   "description": "Antigravity MCP App plugin for AI chat renaming, organization, and conversation hygiene.",
@@ -20,8 +20,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests",
-    "check:scripts": "node --check hooks/auto-rename.mjs scripts/build.mjs"
+    "test": "node scripts/run-tests.mjs",
+    "check:scripts": "node --check hooks/auto-rename.mjs scripts/build.mjs scripts/run-tests.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "^1.0.1",

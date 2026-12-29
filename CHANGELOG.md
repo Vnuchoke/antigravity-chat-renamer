@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-29
+
+### Fixed
+- **Cross-version test runner (Node 20/22/26 CI):** Replaced `node --test tests` with `scripts/run-tests.mjs` so `npm test` discovers `tests/*.test.mjs` reliably on Node 22 (fixing `MODULE_NOT_FOUND` on Ubuntu and Windows CI).
+- **`/tidy-chats` running-chat guard:** Updated `skills/tidy-chats/SKILL.md` to exclude `runState === "RUN_STATE_RUNNING"` (the real `ConversationService` enum) in addition to `"RUNNING"`.
+- **No-op rename candidate cleanup:** `recordRename()` now clears matching `state.candidates` even when `title === previousTitle` without creating a duplicate history record.
+- **Global Hub initial fetch view:** `initConnection()` now sets `state.view = 'global'` when `hostCapabilities.message` is absent before calling `fetchState()`.
+
+### Changed
+- **Russian UI polish:** Localized the primary button label (`Переименовать с ИИ`) and shortened the hint placeholder (`Подсказка / стиль (напр. «баг auth»)`) to prevent clipping at 300px width.
+- **Global Settings banner:** Suppressed the duplicate workspace-override banner inside `renderGlobalHub()` where the header badge already displays it.
+
 ## [2.0.0] - 2026-12-29
 
 ### Breaking

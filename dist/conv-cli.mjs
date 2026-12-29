@@ -35,7 +35,7 @@ var CliError = class extends Error {
 var SANDBOX_PATTERN = /not allowed|ECONNREFUSED|EACCES|EPERM|fetch failed/i;
 var SANDBOX_BODY_PATTERN = /not allowed for HTTP/i;
 function getVersion() {
-  return "2.0.0".length > 0 ? "2.0.0" : "2.0.0";
+  return "2.0.1".length > 0 ? "2.0.1" : "2.0.0";
 }
 function resolveBaseUrl(rawAddress) {
   const trimmed = rawAddress.trim().replace(/\/+$/, "");

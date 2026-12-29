@@ -234,9 +234,10 @@ describe('recordRename, undo/redo, locks, candidates, inventory, history & LRU',
     assert.equal(state.conversations.c1.redoStack.length, 0);
   });
 
-  it('skips no-op rename without metadata fields', () => {
+  it('skips no-op rename without metadata fields and still clears matching candidates', () => {
     const dir = makeTempDir();
     store.recordRename({ conversationId: 'c1', title: 'Same', source: 'auto' }, dir);
+    store.saveCandidates('c1', [{ label: 'Same', title: 'Same', style: 'concise' }], dir);
     const before = store.loadState(dir);
     const after = store.recordRename(
       { conversationId: 'c1', title: 'Same', previousTitle: 'Same', source: 'auto' },
@@ -244,6 +245,8 @@ describe('recordRename, undo/redo, locks, candidates, inventory, history & LRU',
     );
     assert.equal(after.history.length, before.history.length);
     assert.equal(after.lastRename.id, before.lastRename.id);
+    assert.equal(after.candidates, null);
+    assert.equal(store.loadState(dir).candidates, null);
   });
 
   it('sets lockedByManualEdit on manual rename and toggles via setConversationLock', () => {

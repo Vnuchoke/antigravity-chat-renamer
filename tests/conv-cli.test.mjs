@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -8,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const REPO_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const CLI_PATH = join(REPO_ROOT, 'dist', 'conv-cli.mjs');
+const PKG_VERSION = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')).version;
 
 const CSRF = 'test-csrf-token-123';
 let server;
@@ -102,7 +104,7 @@ describe('dist/conv-cli.mjs', () => {
     assert.equal(res.status, 0);
     const out = parseJson(res.stdout);
     assert.equal(out.ok, true);
-    assert.equal(out.version, '2.0.0');
+    assert.equal(out.version, PKG_VERSION);
   });
 
   it('exits 3 with MISSING_ENV when address or CSRF token is missing', async () => {
